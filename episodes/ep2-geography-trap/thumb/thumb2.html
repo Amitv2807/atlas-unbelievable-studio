@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Episode 2 thumbnail v2 "NO WAY OUT": flags + every exit blocked (ICE north, NATO west, <3 KM Malacca). ?v=bar | ?v=big -->
+<script src="/engine/ep2/assets/d3-array.min.js"></script><script src="/engine/ep2/assets/d3-geo.min.js"></script><script src="/engine/ep2/assets/geo.js"></script>
+<style>@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000}
+#t{position:relative;width:1280px;height:720px;overflow:hidden;background:#0b5c73}
+canvas{position:absolute;left:0;top:0}
+.bar{position:absolute;left:28px;right:28px;top:16px;background:#0a0a0a;border:5px solid #fff;padding:4px 0 2px;text-align:center;font:128px Anton;letter-spacing:2px;color:#fff;line-height:1;box-shadow:0 10px 0 #0008}
+.bar b{color:#ff2b2b;font-weight:400}
+.big{position:absolute;left:0;right:0;top:4px;text-align:center;font:176px Anton;letter-spacing:3px;color:#fff;line-height:1;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 12px 0 #000,0 0 40px #000}
+.big b{color:#ff2b2b;font-weight:400}
+.st{position:absolute;background:#ffe03a;border:6px solid #000;border-radius:12px;padding:2px 18px 4px;transform:rotate(var(--r,-3deg));box-shadow:0 7px 0 #0009;font:66px Anton;color:#000;line-height:1.05;white-space:nowrap}
+</style></head><body><div id="t"><canvas id="c" width="1280" height="720"></canvas><div id="ttl"></div>
+<div class="st" id="s1" style="--r:-4deg">NATO</div><div class="st" id="s2" style="--r:3deg">ICE</div><div class="st" id="s3" style="--r:-3deg">&lt; 3 KM</div></div>
+<script>
+const W=1280,H=720,V=new URLSearchParams(location.search).get('v')||'bar';
+document.getElementById('ttl').outerHTML=V==='big'?'<div class="big">NO WAY <b>OUT</b></div>':'<div class="bar">NO WAY <b>OUT</b></div>';
+let T,TW,TH;
+function star(c,x,y,r,rot){c.beginPath();for(let i=0;i<10;i++){const a=rot-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();c.fill();}
+const RUSF=(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h/3);c.fillStyle='#0039a6';c.fillRect(0,h/3,w,h/3+1);c.fillStyle='#d52b1e';c.fillRect(0,2*h/3,w,h/3+1);};
+const CHNF=(c,w,h)=>{c.fillStyle='#ee1c25';c.fillRect(0,0,w,h);c.fillStyle='#ffde00';star(c,w*.167,h*.25,h*.15,0);[[.333,.1],[.4,.2],[.4,.35],[.333,.45]].forEach(([u,v],i)=>star(c,w*u,h*v,h*.05,.4+i*.3));};
+function flag(ctx,px,py,w,h,draw,ph){const fc=document.createElement('canvas');fc.width=w;fc.height=h;draw(fc.getContext('2d'),w,h);
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;ctx.shadowOffsetY=6;ctx.strokeStyle='#f0f0f0';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,py-6);ctx.lineTo(px,py+h+(py<300?52:66));ctx.stroke();ctx.fillStyle='#e6e6e6';ctx.beginPath();ctx.arc(px,py-10,8,0,7);ctx.fill();ctx.restore();
+ const wv=u=>Math.sin(u*Math.PI*2.1+ph)*12*Math.min(1,u*2.5);
+ ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=22;ctx.shadowOffsetY=10;ctx.fillStyle='#000';ctx.beginPath();for(let i=0;i<=w;i+=4)ctx.lineTo(px+i,py+wv(i/w));for(let i=w;i>=0;i-=4)ctx.lineTo(px+i,py+h+wv(i/w));ctx.closePath();ctx.fill();ctx.restore();
+ for(let i=0;i<w;i+=2){const u=i/w,dy=wv(u),s=Math.cos(u*Math.PI*2.1+ph)*Math.min(1,u*2.5);ctx.drawImage(fc,i,0,2,h,px+i,py+dy,2.6,h);ctx.fillStyle=s>0?`rgba(255,255,255,${s*.16})`:`rgba(0,0,0,${-s*.28})`;ctx.fillRect(px+i,py+dy,2.6,h);}}
+function stop(ctx,x,y,r){ctx.save();ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;ctx.fillStyle='#e8232f';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.restore();
+ ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=r*.16;ctx.beginPath();ctx.arc(x,y,r*.9,0,7);ctx.stroke();ctx.lineCap='round';ctx.lineWidth=r*.24;const k=r*.4;ctx.beginPath();ctx.moveTo(x-k,y-k);ctx.lineTo(x+k,y+k);ctx.moveTo(x+k,y-k);ctx.lineTo(x-k,y+k);ctx.stroke();ctx.restore();}
+function arrow(ctx,x0,y0,x1,y1,bx,by){ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=14;ctx.lineCap='round';ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=14;const mx=(x0+x1)/2+bx,my=(y0+y1)/2+by;
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.quadraticCurveTo(mx,my,x1,y1);ctx.stroke();const a=Math.atan2(y1-my,x1-mx);ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x1+Math.cos(a)*10,y1+Math.sin(a)*10);
+ ctx.lineTo(x1-Math.cos(a-.55)*42,y1-Math.sin(a-.55)*42);ctx.lineTo(x1-Math.cos(a+.55)*42,y1-Math.sin(a+.55)*42);ctx.closePath();ctx.fill();ctx.restore();}
+function place(id,x,y){const e=document.getElementById(id);e.style.left=(x-e.offsetWidth/2)+'px';e.style.top=(y-e.offsetHeight/2)+'px';}
+window.draw=async()=>{await document.fonts.ready;const im=new Image();im.src='/engine/ep2/assets/earth-gibs.jpg';await im.decode();const tc=document.createElement('canvas');TW=tc.width=im.naturalWidth;TH=tc.height=im.naturalHeight;const tx=tc.getContext('2d');tx.drawImage(im,0,0);T=tx.getImageData(0,0,TW,TH).data;
+ const ctx=document.getElementById('c').getContext('2d');const lon0=86,lat0=40,R=405,cx=630,cy=V==='big'?468:462;
+ const g=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.6);g.addColorStop(0,'#0f8aa3');g.addColorStop(1,'#063a4c');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const img=ctx.getImageData(0,0,W,H),d=img.data,p0=lat0*Math.PI/180,sp=Math.sin(p0),cp=Math.cos(p0),l0=lon0*Math.PI/180;
+ for(let y=0;y<H;y++){const py=(cy-y)/R;for(let x=0;x<W;x++){const px=(x-cx)/R,r2=px*px+py*py;if(r2>=1)continue;const z=Math.sqrt(1-r2);
+  const la=Math.asin(z*sp+py*cp),lo=l0+Math.atan2(px,z*cp-py*sp);const u=Math.floor(((lo/(2*Math.PI)+.5)%1+1)%1*TW),v=Math.min(TH-1,Math.floor((.5-la/Math.PI)*TH));const k=(v*TW+u)*4,i=(y*W+x)*4;
+  let r=T[k],gg=T[k+1],b=T[k+2];const L=(r+gg+b)/3;const water=b>r*1.15&&b>gg*0.95&&L<120;
+  if(water){r=24;gg=160+L*.4;b=185+L*.3;}else{const s=1.45;r=L+(r-L)*s;gg=L+(gg-L)*s;b=L+(b-L)*s;r*=1.18;gg*=1.16;b*=1.05;}
+  const sh=.6+.4*Math.pow(z,.5);d[i]=Math.min(255,r*sh);d[i+1]=Math.min(255,gg*sh);d[i+2]=Math.min(255,b*sh);d[i+3]=255;}}
+ ctx.putImageData(img,0,0);
+ const proj=d3.geoOrthographic().scale(R).translate([cx,cy]).rotate([-lon0,-lat0]).clipAngle(90),path=d3.geoPath(proj,ctx),P=ll=>proj(ll);
+ const F=a=>({type:'FeatureCollection',features:G.w50.filter(f=>a.includes(f.properties.a))});
+ ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.2;ctx.beginPath();path({type:'FeatureCollection',features:G.w110});ctx.stroke();
+ const red=o=>{ctx.save();ctx.fillStyle='#e3211c';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=26;ctx.shadowOffsetY=12;ctx.beginPath();path(o);ctx.fill();ctx.restore();
+  ctx.save();ctx.strokeStyle='#ff8a8a';ctx.lineWidth=7;ctx.shadowColor='#ff3030';ctx.shadowBlur=24;ctx.beginPath();path(o);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=2.4;ctx.shadowBlur=0;ctx.beginPath();path(o);ctx.stroke();ctx.restore();};
+ red(F(['RUS']));red(F(['CHN']));
+ // blocked exits: west (NATO), north (Arctic ice), south (Malacca)
+ const mo=P([40,55]),ar=P([100,73]),ml=P([101.5,2.5]);
+ const sW=[150,380],sN=[1110,V==='big'?262:255],sS=[598,648],an=P([128,66]),cs=P([104,27]);
+ arrow(ctx,mo[0]-10,mo[1]+16,sW[0]+70,sW[1]+6,0,34);arrow(ctx,an[0]+10,an[1]-6,sN[0]-68,sN[1]+12,0,-40);arrow(ctx,cs[0],cs[1]+6,sS[0]+66,sS[1]-16,24,24);
+ stop(ctx,sW[0],sW[1],56);stop(ctx,sN[0],sN[1],56);stop(ctx,sS[0],sS[1],56);
+ place('s1',sW[0],sW[1]+108);place('s2',sN[0],sN[1]+108);place('s3',sS[0]-196,sS[1]+10);
+ // flags
+ const fr=P([88,60]),fc=P([99,33]);flag(ctx,fr[0],fr[1]-128,162,108,RUSF,.3);flag(ctx,fc[0],fc[1]-150,162,108,CHNF,1.6);
+ return true;};
+</script></body></html>

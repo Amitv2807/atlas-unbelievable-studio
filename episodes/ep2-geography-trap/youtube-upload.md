@@ -66,7 +66,8 @@ geopolitics, geography, russia geography, china geography, why russia is trapped
 - Category: Education
 - Audience: Not made for kids
 - Altered or synthetic content: Yes (AI voice)
-- Thumbnail: thumb/thumbnail.jpg (1280×720)
+- Thumbnail: thumb/thumbnail-noway-big.jpg (main). A/B test it in YouTube Studio (Test & compare) against thumb/thumbnail-noway-bar.jpg;
+  the older padlock version (thumb/thumbnail.jpg) is too close to a competitor's "LOCKED IN" thumbnail on the same topic, so don't use it.
 - End screen: subscribe element + 1 video (the outro has ~8 s of space from 22:14)
 - Shorts: set this video as the "Related video" on every Short cut from it
 - Content note: the war in Ukraine and Xinjiang are described factually with attributed sources; keep the description's estimates line so viewers know figures are rounded.
