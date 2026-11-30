@@ -25,7 +25,7 @@ while [ "$(calc "($s < $T1) ? 1 : 0")" = 1 ]; do
   echo "file '$(basename "$seg")'" >> "$WORK/list.txt"; echo "[render] chunk $k  ${s}-${e} s  ok  $(date +%T)"; k=$((k+1)); s=$e
 done
 ffmpeg -v error -y -f concat -safe 0 -i "$WORK/list.txt" -ss "$T0" -t "$(calc "$T1-$T0")" -i "$MIX" -map 0:v -map 1:a -c:v copy \
-  -c:a aac -b:a 320k -shortest -movflags +faststart "$OUT"
+  -af apad -c:a aac -b:a 320k -t "$(calc "$T1-$T0")" -movflags +faststart "$OUT"
 got=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUT")
 [ "$got" = "$total" ] || { echo "[render] frame count $got != $total, chunks kept in $WORK"; exit 1; }
 rm -rf "$WORK"; ls -la "$OUT"; ffprobe -v error -show_entries stream=width,height:format=duration,bit_rate -of default=nw=1 "$OUT"
