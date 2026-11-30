@@ -23,6 +23,13 @@ both are rendered at 1440p (2560×1440 / 1440×2560).
 7. Upload settings: Education · Not made for kids · Altered/synthetic content = Yes (AI voice).
 8. Don't upload or publish anything without the owner's explicit go-ahead.
 
+## Local sessions (owner's computer): Claude does all setup
+The owner doesn't install anything by hand. At the start of a local session, if `.venv` or `node_modules` is missing (or a tool fails
+as missing), run `bash setup/bootstrap.sh` yourself (no admin rights needed; ~10–20 min the first time). It installs uv, Python 3.11,
+ffmpeg and Node inside the project, then everything in `setup/setup.sh`. Start every shell command with `source setup/env.sh && …`
+so the project's python/node/ffmpeg/yt-dlp are used (same on macOS, Linux and Windows Git Bash). After pulling new commits, re-run
+`bash setup/setup.sh` if it changed. The owner only supplies links, scripts and voiceovers.
+
 ## Network hosts this workflow needs (cloud sessions)
 gibs.earthdata.nasa.gov, images-api.nasa.gov, images-assets.nasa.gov, commons.wikimedia.org, upload.wikimedia.org,
 huggingface.co + us.aws.cdn.hf.co + cdn-lfs.hf.co (Whisper/Kokoro models), raw.githubusercontent.com (Natural Earth data).

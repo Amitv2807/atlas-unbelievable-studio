@@ -1,5 +1,5 @@
 """Extract the source frames each segment needs (30 fps JPEG) for the canvas renderer.
-python3 -I tools/compilation/frames.py PROJECT_DIR   -> PROJECT_DIR/build/f/sNN[cK]/00001.jpg ..."""
+python -I tools/compilation/frames.py PROJECT_DIR   -> PROJECT_DIR/build/f/sNN[cK]/00001.jpg ..."""
 import json, os, subprocess, sys
 P = os.path.abspath(sys.argv[1]); E = json.load(open(f"{P}/project.json"))
 d = json.load(open(f"{P}/build/timeline_full.json")); fps = d["fps"]

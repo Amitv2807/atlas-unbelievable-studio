@@ -1,5 +1,5 @@
 """Search Wikimedia Commons for videos (title, length, licence).
-python3 -I tools/compilation/find_commons.py "obama correspondents dinner" [--n 30]
+python -I tools/compilation/find_commons.py "obama correspondents dinner" [--n 30]
 Public-domain US-government footage (White House, NASA, military) is the safest source for people/events compilations."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from wm import api

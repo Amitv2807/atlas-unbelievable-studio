@@ -1,5 +1,5 @@
 """Download public-domain / free-licensed videos from Wikimedia Commons into PROJECT/src/, then transcribe them.
-.venv/bin/python -I tools/compilation/fetch_commons.py PROJECT        reads PROJECT/project.json "commons": {"v1": "File:Name.webm", ...}
+python -I tools/compilation/fetch_commons.py PROJECT        reads PROJECT/project.json "commons": {"v1": "File:Name.webm", ...}
 
 - Fetches the 720p transcoded copy first (Commons rate-limits originals hard on shared cloud IPs; transcodes usually pass),
   then 480p, then the original. Honours Retry-After on HTTP 429. User-Agent contact comes from ~/.atlas_contact.
@@ -44,6 +44,6 @@ for key, title in E.get("commons", {}).items():
     if not os.path.exists(wj):
         wav = f"{P}/src/{key}.wav"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-ac", "1", "-ar", "16000", wav], check=True)
-        subprocess.run([f"{ROOT}/.venv/bin/python", "-I", f"{ROOT}/tools/transcribe.py", wav, wj], check=True); os.remove(wav)
+        subprocess.run([sys.executable, "-I", f"{ROOT}/tools/transcribe.py", wav, wj], check=True); os.remove(wav)
 open(f"{P}/credits.md", "w").write("| key | file | licence | author |\n|---|---|---|---|\n" + "\n".join(cred) + "\n")
 print(open(f"{P}/credits.md").read())

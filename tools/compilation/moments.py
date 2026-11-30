@@ -1,5 +1,5 @@
 """Print a source transcript as timed sentences, mark laughter/applause gaps, to pick punchlines and b-roll.
-python3 -I tools/compilation/moments.py PROJECT v2 [--from 200 --to 400] [--grep word]
+python -I tools/compilation/moments.py PROJECT v2 [--from 200 --to 400] [--grep word]
 Lines ending in a long gap ([LAUGH 6.7s]) are usually punchlines; the gap itself is good b-roll (reaction, no talking)."""
 import sys, json, os
 P, k = sys.argv[1], sys.argv[2]; a = sys.argv

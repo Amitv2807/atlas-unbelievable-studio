@@ -1,5 +1,5 @@
 """Client compilation: timeline + audio mix + caption phrases.
-.venv/bin/python -I tools/compilation/timeline.py PROJECT_DIR
+python -I tools/compilation/timeline.py PROJECT_DIR
 
 PROJECT_DIR/project.json (see clients/obama-sample/project.json):
   sources  {"v1": "src/v1.webm", ...}        footage files (relative to PROJECT_DIR); each needs src/<key>.words.json

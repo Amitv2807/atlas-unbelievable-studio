@@ -1,5 +1,5 @@
 // Preview stills of a client compilation (cheap check before the full render).
-// node tools/compilation/stills.js PROJECT OUT.jpg t1,t2,...   (serve the repo root on :8790 first: python3 -m http.server 8790 --bind 127.0.0.1 --directory .)
+// node tools/compilation/stills.js PROJECT OUT.jpg t1,t2,...   (serve the repo root on :8790 first: python -m http.server 8790 --bind 127.0.0.1 --directory .)
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');
 (async()=>{const [pj,out,ts]=process.argv.slice(2);const b=await chromium.launch();
  const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:.5});p.on('pageerror',e=>console.log('pageerror',e.message));

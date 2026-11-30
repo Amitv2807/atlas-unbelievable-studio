@@ -2,7 +2,7 @@
 <!-- Client compilation effects renderer. Serve the repo root, open /tools/compilation/fx/index.html?p=clients/NAME .
      window.__render(t) draws time t of PROJECT/build/timeline_full.json (layout 1920x1080; capture.js renders it at 2560x1440).
      Effects (per segment "fx"): bw (freeze), vignette, shake, flash, circle, label, quote, emoji; "cards" = clips as cards on white, then push into the matching card. -->
-<style>@font-face{font-family:Anton;src:url(anton.ttf)}*{margin:0}body{background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+<style>@font-face{font-family:Anton;src:url(anton.ttf)}@font-face{font-family:'Noto Color Emoji';src:url(NotoColorEmoji.ttf)}*{margin:0}body{background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
 </head><body><canvas id="c"></canvas><script>
 const W=1920,H=1080,DPR=window.devicePixelRatio||1,cv=document.getElementById('c');cv.width=W*DPR;cv.height=H*DPR;
 const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);c.imageSmoothingQuality='high';

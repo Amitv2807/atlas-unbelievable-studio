@@ -1,7 +1,7 @@
 """Download a client project's footage from YouTube (or any yt-dlp site) and transcribe it. Run on a LOCAL machine:
 YouTube blocks video downloads from cloud sessions ("Sign in to confirm you're not a bot").
 
-.venv/bin/python -I tools/compilation/fetch_yt.py PROJECT
+python -I tools/compilation/fetch_yt.py PROJECT
   reads PROJECT/project.json "youtube": {"v1": "https://www.youtube.com/watch?v=...", "v2": "https://youtu.be/...?t=95", ...}
   -> PROJECT/src/v1.mp4 (best <= 1080p, H.264/AAC when available), src/v1.words.json (Whisper word timings),
      adds "sources" entries automatically and writes PROJECT/credits.md (title, channel, URL, upload date).
@@ -10,11 +10,10 @@ Options:  --max-height 1080   --section v2=120-480  (download only that part, se
 If yt-dlp says "Sign in to confirm you're not a bot" you are on a cloud IP: run this in a local session instead,
 or add  --cookies-from-browser chrome  (your own browser, locally only).
 """
-import sys, os, json, subprocess
+import shutil, sys, os, json, subprocess
 P = os.path.abspath(sys.argv[1]); a = sys.argv[2:]
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PY = os.path.join(ROOT, ".venv", "bin", "python") if os.name != "nt" else os.path.join(ROOT, ".venv", "Scripts", "python.exe")
-YT = os.path.join(os.path.dirname(PY), "yt-dlp" if os.name != "nt" else "yt-dlp.exe")
+PY = sys.executable; YT = shutil.which("yt-dlp", path=os.path.dirname(PY)) or shutil.which("yt-dlp") or "yt-dlp"
 mh = a[a.index("--max-height") + 1] if "--max-height" in a else "1080"
 sections = dict(x.split("=", 1) for i, x in enumerate(a) if i and a[i - 1] == "--section")
 extra = []

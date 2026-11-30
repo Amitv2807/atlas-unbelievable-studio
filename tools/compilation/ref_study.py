@@ -1,5 +1,5 @@
 """Study a reference video's editing (local session: downloads it with yt-dlp; also accepts a local file).
-.venv/bin/python -I tools/compilation/ref_study.py URL_OR_FILE OUT_DIR [--every 4] [--dense 61.5-64.5]
+python -I tools/compilation/ref_study.py URL_OR_FILE OUT_DIR [--every 4] [--dense 61.5-64.5]
 
   OUT_DIR/reference.mp4              the reference (720p is enough to read the style)
   OUT_DIR/reference.words.json       its transcript (cut rhythm vs. narration)
@@ -8,17 +8,18 @@
   OUT_DIR/cuts.txt                   detected cuts and the shot lengths (pacing)
 Look at the sheets and write down: caption font/colour/position, overlays, grades, transitions, clip lengths, SFX moments.
 """
-import sys, os, json, subprocess, glob
+import shutil, sys, os, json, subprocess, glob
 src, out = sys.argv[1], os.path.abspath(sys.argv[2]); a = sys.argv[3:]; os.makedirs(out, exist_ok=True)
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PY = os.path.join(ROOT, ".venv", "bin", "python"); YT = os.path.join(ROOT, ".venv", "bin", "yt-dlp")
+PY = sys.executable; YT = shutil.which("yt-dlp", path=os.path.dirname(PY)) or shutil.which("yt-dlp") or "yt-dlp"
 every = float(a[a.index("--every") + 1]) if "--every" in a else 4.0
 ref = f"{out}/reference.mp4"
 if os.path.exists(src): ref = os.path.abspath(src)
 elif not os.path.exists(ref):
     subprocess.run([YT, "--no-warnings", "--no-playlist", "-f", "bv*[height<=720]+ba/b[height<=720]", "--merge-output-format", "mp4", "-o", ref, src], check=True)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ref], capture_output=True, text=True).stdout)
-txt = "drawtext=text='%{pts\\:hms}':x=8:y=h-th-8:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.6"
+os.chdir(ROOT)  # bundled font path below is relative to the repo root
+txt = "drawtext=fontfile=tools/compilation/fx/anton.ttf:text='%{pts\\:hms}':x=8:y=h-th-8:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.6"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ref, "-vf", f"fps=1/{every},scale=480:-1,{txt},tile=4x4", f"{out}/overview_%02d.jpg"], check=True)
 if "--dense" in a:
     r = a[a.index("--dense") + 1]; t0, t1 = map(float, r.split("-"))
