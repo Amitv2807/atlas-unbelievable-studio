@@ -1,0 +1,370 @@
+{
+ "title": "Obama comedy compilation: 30-second sample for a client (placeholder AI narration)",
+ "fps": 30,
+ "max_clip": 5.0,
+ "sources": {
+  "v1": "src/v1.webm",
+  "v2": "src/v2.webm",
+  "v3": "src/v3.webm"
+ },
+ "commons": {
+  "v1": "File:President Obama Pardons the National Thanksgiving 2016.webm",
+  "v2": "File:President Obama Speaks at the White House Correspondents’ Association Dinner.webm",
+  "v3": "File:The President Pardons the National Thanksgiving Turkey 2015.webm"
+ },
+ "music": {
+  "file": "music/Teasing the King - Nathan Moore.mp3",
+  "ss": 1.1,
+  "db": -21,
+  "duck_db": -10
+ },
+ "sfx_dir": "sfx",
+ "cut_sfx": "whoosh_soft.wav",
+ "cut_db": -13,
+ "fix": {
+  "stand": "stand-",
+  "-up": "up",
+  "dinner.": "dinner?"
+ },
+ "items": [
+  {
+   "kind": "vo",
+   "src": "v2",
+   "in": 56.0,
+   "vo": "n1",
+   "pad": 0.3,
+   "cards": [
+    {
+     "src": "v1",
+     "in": 107.0,
+     "at": 0.15
+    },
+    {
+     "src": "v2",
+     "in": 56.0,
+     "at": 0.8
+    },
+    {
+     "src": "v3",
+     "in": 243.0,
+     "at": 1.45
+    }
+   ],
+   "sfx": [
+    {
+     "f": "pop.wav",
+     "at": 0.15,
+     "db": -9
+    },
+    {
+     "f": "pop.wav",
+     "at": 0.8,
+     "db": -9
+    },
+    {
+     "f": "pop.wav",
+     "at": 1.45,
+     "db": -9
+    },
+    {
+     "f": "whoosh.wav",
+     "at": 3.9,
+     "db": -10
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "src": "v2",
+   "in": 264.9,
+   "out": 268.2,
+   "zoom": [
+    1.08,
+    1.16
+   ],
+   "cx": 0.5,
+   "cy": 0.1,
+   "hit": false
+  },
+  {
+   "kind": "clip",
+   "src": "v2",
+   "in": 274.3,
+   "out": 279.3,
+   "zoom": [
+    1.16,
+    1.28
+   ],
+   "cx": 0.5,
+   "cy": 0.1,
+   "hit_at": 3.75,
+   "fx": [
+    {
+     "t": "bw",
+     "at": 4.45,
+     "dur": 0.6,
+     "freeze": true
+    },
+    {
+     "t": "emoji",
+     "e": "😂",
+     "at": 4.48,
+     "x": 0.27,
+     "y": 0.42,
+     "size": 150,
+     "rot": -12
+    },
+    {
+     "t": "emoji",
+     "e": "😂",
+     "at": 4.6,
+     "x": 0.74,
+     "y": 0.36,
+     "size": 120,
+     "rot": 10
+    },
+    {
+     "t": "shake",
+     "at": 4.45,
+     "dur": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "f": "hit.wav",
+     "at": 4.45,
+     "db": -5
+    }
+   ]
+  },
+  {
+   "kind": "vo",
+   "src": "v1",
+   "in": 106.4,
+   "vo": "n2",
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "cx": 0.6,
+   "cy": 0.4,
+   "pad": 0.3,
+   "fx": [
+    {
+     "t": "circle",
+     "at": 0.65,
+     "x": 0.655,
+     "y": 0.535,
+     "r": 0.075
+    },
+    {
+     "t": "circle",
+     "at": 0.85,
+     "x": 0.818,
+     "y": 0.68,
+     "r": 0.065
+    },
+    {
+     "t": "label",
+     "text": "HIS NEPHEWS",
+     "at": 0.9,
+     "x": 0.74,
+     "y": 0.3,
+     "size": 80,
+     "rot": -3
+    }
+   ],
+   "sfx": [
+    {
+     "f": "pop-marker.wav",
+     "at": 0.65,
+     "db": -8
+    },
+    {
+     "f": "pop-marker.wav",
+     "at": 0.85,
+     "db": -8
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "src": "v1",
+   "in": 49.4,
+   "out": 53.2,
+   "zoom": [
+    1.1,
+    1.18
+   ],
+   "cx": 0.42,
+   "cy": 0.1,
+   "hit": false,
+   "fx": [
+    {
+     "t": "emoji",
+     "e": "📅",
+     "at": 2.65,
+     "x": 0.73,
+     "y": 0.62,
+     "size": 110,
+     "rot": 8
+    }
+   ],
+   "sfx": [
+    {
+     "f": "pop.wav",
+     "at": 2.65,
+     "db": -10
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "src": "v1",
+   "in": 55.4,
+   "out": 59.8,
+   "zoom": [
+    1.16,
+    1.26
+   ],
+   "cx": 0.45,
+   "cy": 0.1,
+   "hit_at": 3.4,
+   "fx": [
+    {
+     "t": "quote",
+     "text": "“THEY WERE FED UP”",
+     "at": 3.4,
+     "x": 0.5,
+     "y": 0.12,
+     "size": 128,
+     "rot": -4
+    },
+    {
+     "t": "emoji",
+     "e": "🦃",
+     "at": 3.55,
+     "x": 0.15,
+     "y": 0.5,
+     "size": 140,
+     "rot": -10
+    },
+    {
+     "t": "emoji",
+     "e": "😂",
+     "at": 3.7,
+     "x": 0.86,
+     "y": 0.5,
+     "size": 130,
+     "rot": 12
+    },
+    {
+     "t": "shake",
+     "at": 3.4,
+     "dur": 0.25
+    }
+   ],
+   "sfx": [
+    {
+     "f": "hit.wav",
+     "at": 3.4,
+     "db": -6
+    }
+   ]
+  },
+  {
+   "kind": "vo",
+   "src": "v2",
+   "in": 1736.0,
+   "vo": "n3",
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "cx": 0.5,
+   "cy": 0.3,
+   "pad": 0.25,
+   "fx": [
+    {
+     "t": "bw",
+     "at": 0.0,
+     "dur": 9
+    },
+    {
+     "t": "vignette",
+     "at": 0,
+     "dur": 9
+    }
+   ]
+  },
+  {
+   "kind": "clip",
+   "src": "v2",
+   "in": 1943.4,
+   "out": 1947.8,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "cx": 0.5,
+   "cy": 0.3,
+   "hit": false,
+   "nocap": true,
+   "fx": [
+    {
+     "t": "quote",
+     "text": "“OBAMA OUT.”",
+     "at": 0.42,
+     "x": 0.5,
+     "y": 0.12,
+     "size": 150,
+     "rot": -4
+    },
+    {
+     "t": "flash",
+     "at": 2.12
+    },
+    {
+     "t": "shake",
+     "at": 2.12,
+     "dur": 0.35
+    },
+    {
+     "t": "bw",
+     "at": 2.12,
+     "dur": 9
+    },
+    {
+     "t": "emoji",
+     "e": "🎤",
+     "at": 2.2,
+     "x": 0.2,
+     "y": 0.6,
+     "size": 160,
+     "rot": -18
+    },
+    {
+     "t": "label",
+     "text": "MIC DROP",
+     "at": 2.25,
+     "x": 0.75,
+     "y": 0.62,
+     "size": 110,
+     "rot": 4
+    }
+   ],
+   "sfx": [
+    {
+     "f": "impact.wav",
+     "at": 2.12,
+     "db": -6
+    },
+    {
+     "f": "pop.wav",
+     "at": 0.42,
+     "db": -9
+    }
+   ]
+  }
+ ]
+}

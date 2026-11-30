@@ -31,3 +31,6 @@ huggingface.co + us.aws.cdn.hf.co + cdn-lfs.hf.co (Whisper/Kokoro models), raw.g
 - `atlas-episode`: script → voiceover → transcript → plan → scenes → preview → overlap scan → render → mix → checks.
 - `atlas-shorts`: Shorts + Shorts thumbnails from a finished episode.
 - `atlas-media`: sharp maps, NASA/Wikimedia media with credits, Earshot SFX, music bed.
+- `client-compilation`: the owner's client work: "funny moments" compilations from real footage (clips ≤ 5 s, client script/VO,
+  reference-style effects) with `tools/compilation/`, one folder per client in `clients/`. Example: `clients/obama-sample/`.
+  Client videos carry no Atlas branding; the quality bar (1440p, 24 Mbps, −14 LUFS) and rule 8 (no publishing without go-ahead) still apply.

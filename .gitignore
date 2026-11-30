@@ -16,3 +16,9 @@ look/
 episodes/*/media/*
 episodes/*/parts/
 episodes/*/shorts/out/
+clients/*/src/*.webm
+clients/*/src/*.mp4
+clients/*/build/
+clients/*/out/
+!clients/*/vo/*.wav
+__pycache__/

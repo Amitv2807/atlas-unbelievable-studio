@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Client compilation effects renderer. Serve the repo root, open /tools/compilation/fx/index.html?p=clients/NAME .
+     window.__render(t) draws time t of PROJECT/build/timeline_full.json (layout 1920x1080; capture.js renders it at 2560x1440).
+     Effects (per segment "fx"): bw (freeze), vignette, shake, flash, circle, label, quote, emoji; "cards" = clips as cards on white, then push into the matching card. -->
+<style>@font-face{font-family:Anton;src:url(anton.ttf)}*{margin:0}body{background:#000;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style>
+</head><body><canvas id="c"></canvas><script>
+const W=1920,H=1080,DPR=window.devicePixelRatio||1,cv=document.getElementById('c');cv.width=W*DPR;cv.height=H*DPR;
+const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);c.imageSmoothingQuality='high';
+const PJ='/'+new URLSearchParams(location.search).get('p'),EMO='"Noto Color Emoji"',YEL='#FFE11A';
+let TL,FPS;const cache=new Map();
+const ready=(async()=>{TL=await (await fetch(PJ+'/build/timeline_full.json')).json();FPS=TL.fps;
+ await document.fonts.load('50px Anton');await document.fonts.load(`50px ${EMO}`,'😂');})();
+function img(dir,i){const k=dir+'/'+i;if(cache.has(k))return cache.get(k);
+ const p=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=`${PJ}/build/f/${dir}/${String(i).padStart(5,'0')}.jpg`;});
+ cache.set(k,p);if(cache.size>80)cache.delete(cache.keys().next().value);return p;}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const backOut=x=>{const s=2.2;x=cl(x)-1;return x*x*((s+1)*x+s)+1;};
+const rnd=n=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
+function active(s,u,t){return (s.fx||[]).filter(f=>f.t===t&&u>=f.at&&u<f.at+(f.dur??99));}
+
+function outlined(txt,x,y,size,rot,sc,fill,stroke,skew=0){c.save();c.translate(x,y);c.rotate(rot*Math.PI/180);c.scale(sc,sc);c.transform(1,0,skew,1,0,0);
+ c.font=`${size}px Anton`;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=size*.12;c.shadowOffsetY=size*.06;c.lineWidth=size*.16;c.strokeStyle=stroke;c.strokeText(txt,0,0);
+ c.shadowColor='transparent';c.fillStyle=fill;c.fillText(txt,0,0);c.restore();}
+
+window.__render=async t=>{await ready;
+ const segs=TL.segs;let i=segs.findIndex(s=>t>=s.start&&t<s.start+s.dur);if(i<0)i=segs.length-1;
+ const s=segs[i],d=s.dur,u=t-s.start,dir=`s${String(i).padStart(2,'0')}`;
+ let fi=Math.floor(u*FPS+1e-4);
+ const fr=(s.fx||[]).find(f=>f.t==='bw'&&f.freeze&&u>=f.at&&u<f.at+f.dur);if(fr)fi=Math.floor(fr.at*FPS);
+ fi=Math.min(fi,Math.round(d*FPS))+1;
+ // camera: slow push + punchline hit
+ const [z0,z1]=s.zoom||[1,1.08];let z=z0+(z1-z0)*cl(u/d);
+ const hitAt=s.hit_at??(s.kind==='clip'&&s.hit!==false?d*.6:null);if(hitAt!=null)z*=1+.07*io(cl((u-hitAt)/.14));
+ const cx=s.cx??.5,cy=s.cy??.45,fw=W*z,fh=H*z,x0=-(fw-W)*cx,y0=-(fh-H)*cy;
+ let ox=0,oy=0;for(const f of active(s,u,'shake')){const k=1-(u-f.at)/f.dur,n=Math.floor(u*FPS);ox+=(rnd(n)-.5)*36*k;oy+=(rnd(n+9)-.5)*26*k;}
+ const bw=active(s,u,'bw').length>0;
+ c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#000';c.fillRect(0,0,W,H);
+ if(s.cards){ // card montage on white, then push into the matching card
+  c.fillStyle='#f3f3f1';c.fillRect(0,0,W,H);
+  const zi=Math.max(0,s.cards.findIndex(k=>k.src===s.src)),pos=[[.2,.44,-3],[.5,.40,2],[.8,.46,-2]],cwid=560;
+  const tz=io(cl((u-(d-.5))/.45));
+  const ims=await Promise.all(s.cards.map((k,j)=>img(`${dir}c${j}`,Math.min(fi,Math.round(d*FPS)))));
+  const order=s.cards.map((k,j)=>j).sort((a,b)=>(a===zi)-(b===zi));
+  for(const j of order){const k=s.cards[j],p=backOut((u-k.at)/.35);if(u<k.at)continue;
+   let [px,py,rot]=pos[j];let w=cwid,h=cwid*9/16,X=px*W,Y=py*H,sc=p;
+   if(j===zi&&tz>0){w+=(W-w)*tz;h+=(H-h)*tz;X+=(W/2-X)*tz;Y+=(H/2-Y)*tz;rot*=1-tz;}
+   c.save();c.translate(X,Y);c.rotate(rot*Math.PI/180);c.scale(sc,sc);
+   c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=34*(1-tz*(j===zi));c.shadowOffsetY=14;c.fillStyle='#000';c.fillRect(-w/2,-h/2,w,h);c.shadowColor='transparent';
+   if(ims[j])c.drawImage(ims[j],-w/2,-h/2,w,h);c.restore();}
+ } else {
+  const im=await img(dir,fi);
+  c.save();if(bw)c.filter='grayscale(1) contrast(1.18) brightness(1.03)';if(im)c.drawImage(im,x0+ox,y0+oy,fw,fh);c.restore();
+ }
+ if(active(s,u,'vignette').length){const g=c.createRadialGradient(W/2,H/2,H*.35,W/2,H/2,H*.95);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.7)');c.fillStyle=g;c.fillRect(0,0,W,H);}
+ const map=(fx,fy)=>[x0+fx*fw+ox,y0+fy*fh+oy];
+ // red highlight circles (follow the camera)
+ for(const f of (s.fx||[]).filter(f=>f.t==='circle'&&u>=f.at)){const [X,Y]=map(f.x,f.y),r=f.r*fw,p=io(cl((u-f.at)/.28));
+  c.save();c.lineCap='round';c.beginPath();c.arc(X,Y,r,-Math.PI/2,-Math.PI/2+Math.PI*2*p);c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=15;c.stroke();c.strokeStyle='#ff2020';c.lineWidth=9;c.stroke();c.restore();}
+ // labels and quotes (pop in, stay)
+ for(const f of (s.fx||[]).filter(f=>(f.t==='label'||f.t==='quote')&&u>=f.at)){const p=backOut((u-f.at)/.3);
+  outlined(f.text,f.x*W+ox*.4,f.y*H+oy*.4,f.size,f.rot||0,.35+.65*p,YEL,'#000',f.t==='quote'?-.12:0);}
+ // emoji pops with a little wobble
+ for(const f of (s.fx||[]).filter(f=>f.t==='emoji'&&u>=f.at)){const v=u-f.at,p=backOut(v/.28);
+  c.save();c.translate(f.x*W,f.y*H-v*14);c.rotate(((f.rot||0)+Math.sin(v*9)*6)*Math.PI/180);c.scale(p,p);
+  c.font=`${f.size}px ${EMO}`;c.textAlign='center';c.textBaseline='middle';c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillText(f.e,0,0);c.restore();}
+ // captions: short yellow phrases, lower third
+ const cap=(s.caps||[]).find(k=>u>=k.a&&u<k.b);
+ if(cap){const p=cl((u-cap.a)/.1);outlined(cap.text,W/2,H*.8,58,0,1.08-.08*p,YEL,'#000',-.1);}
+ for(const f of (s.fx||[]).filter(f=>f.t==='flash'&&u>=f.at&&u<f.at+.3)){c.fillStyle=`rgba(255,255,255,${.9*(1-(u-f.at)/.3)})`;c.fillRect(0,0,W,H);}
+ // fade to black at the very end
+ const te=TL.total-t;if(te<.35){c.fillStyle=`rgba(0,0,0,${1-te/.35})`;c.fillRect(0,0,W,H);}
+};
+</script></body></html>
