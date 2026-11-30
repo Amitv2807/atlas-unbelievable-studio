@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Atlas Short</title>
+<!-- Vertical Short wrapper: filled by tools/make_shorts_wrap.py (CFG). Layout in 1080x1920 units; capture at SCALE 4/3 -> 1440x2560. -->
+<style>
+@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#02040a}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(#02040acc,#02040a55 30%,#02040a55 70%,#02040add)}
+#hook{position:absolute;left:40px;right:40px;top:215px;text-align:center;font:124px/1.02 Anton;letter-spacing:1px;color:#fff;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #000a);transform-origin:50% 60%}
+#hook .y{color:#ffd23f}
+#band{position:absolute;left:0;top:596px;width:1080px;height:608px;overflow:hidden;box-shadow:0 0 0 4px #ffffff22,0 30px 80px #000}
+#ep{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform:scale(.5625);transform-origin:0 0}
+#cap{position:absolute;left:30px;right:30px;top:1262px;text-align:center;font:94px/1.08 Anton;color:#fff;letter-spacing:1px;
+ -webkit-text-stroke:12px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #000b)}
+#cap .on{color:#ffd23f}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,4,10,.82)}
+#end .a{font:120px/1 Anton;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#end .b{font:120px/1 Anton;color:#ffd23f;-webkit-text-stroke:12px #000;paint-order:stroke fill;margin-top:14px}
+#end .c{font:34px Archivo;letter-spacing:10px;color:#fff;margin-top:40px}
+</style></head><body>
+<canvas id="bg" width="270" height="480"></canvas><div id="shade"></div>
+<div id="hook"></div>
+<div id="band"><iframe id="ep"></iframe></div>
+<div id="cap"></div>
+<div id="end"><div class="a">FULL VIDEO</div><div class="b">ON THE CHANNEL</div><div class="c">ATLAS UNBELIEVABLE</div></div>
+<script>
+const C={"id": "s05", "hook": ["THE ARCTIC", "SHORTCUT"], "segs": [[1118.64, 1166.28, 0.0]], "dur": 49.44, "chunks": [[["Now", 0.05, 0.35], ["the", 0.35, 0.57], ["Kremlin", 0.57, 0.83]], [["sees", 0.83, 1.29], ["a", 1.29, 1.61], ["new", 1.61, 1.85]], [["opportunity,", 1.85, 2.45]], [["a", 3.17, 3.33], ["warming", 3.33, 3.69], ["Arctic.", 3.69, 4.19]], [["Sea", 4.89, 5.25], ["ice", 5.25, 5.63], ["is", 5.63, 6.25]], [["shrinking", 6.25, 6.55], ["fast,", 6.55, 7.11]], [["and", 7.83, 8.03], ["scientists", 8.03, 8.55], ["expect", 8.55, 9.09]], [["the", 9.09, 9.31], ["Arctic", 9.31, 9.69], ["Ocean", 9.69, 10.07]], [["to", 10.07, 10.63], ["be", 10.63, 10.79], ["practically", 10.79, 11.21]], [["ice-free", 11.21, 11.95], ["in", 11.95, 12.19], ["summer", 12.19, 12.57]], [["at", 12.57, 13.15], ["least", 13.15, 13.35], ["once", 13.35, 13.79]], [["before", 13.79, 14.13], ["2050.", 14.13, 14.75]], [["Russia", 14.75, 15.71], ["controls", 15.71, 16.43], ["roughly", 16.43, 16.89]], [["half", 16.89, 17.23], ["of", 17.23, 17.49], ["the", 17.49, 17.63]], [["Arctic", 17.63, 18.03], ["coastline,", 18.03, 18.55]], [["and", 19.07, 19.39], ["the", 19.39, 19.53], ["northern", 19.53, 19.87]], [["sea", 19.87, 20.23], ["route", 20.23, 20.51], ["along", 20.51, 20.75]], [["it", 20.75, 21.03], ["can", 21.03, 21.47], ["cut", 21.47, 21.71]], [["the", 21.71, 21.91], ["voyage", 21.91, 22.31], ["between", 22.31, 22.73]], [["northern", 22.73, 23.17], ["Europe", 23.17, 23.57], ["and", 23.57, 23.83]], [["East", 23.83, 24.09], ["Asia", 24.09, 24.59], ["by", 24.59, 25.17]], [["around", 25.17, 25.53], ["40", 25.53, 25.99], ["percent,", 25.99, 26.55]], [["compared", 27.01, 27.39], ["with", 27.39, 27.69], ["the", 27.69, 27.99]], [["Suez", 27.99, 28.19], ["route.", 28.19, 28.53]], [["But", 29.61, 29.79], ["the", 29.79, 29.93], ["Arctic", 29.93, 30.33]], [["has", 30.33, 30.61], ["only", 30.61, 30.97], ["two", 30.97, 31.27]], [["doors.", 31.27, 31.85]], [["In", 31.85, 32.63], ["the", 32.63, 32.77], ["Pacific,", 32.77, 33.15]], [["ships", 33.81, 33.97], ["must", 33.97, 34.29], ["pass", 34.29, 34.61]], [["through", 34.61, 34.91], ["the", 34.91, 35.07], ["Bering", 35.07, 35.39]], [["Strait,", 35.39, 35.79]], [["between", 36.35, 36.71], ["Russia", 36.71, 37.15], ["and", 37.15, 37.45]], [["Alaska,", 37.45, 37.93]], [["where", 38.53, 38.75], ["the", 38.75, 38.87], ["United", 38.87, 39.13]], [["States", 39.13, 39.63], ["keeps", 39.63, 39.95], ["major", 39.95, 40.39]], [["air", 40.39, 40.71], ["bases,", 40.71, 41.11]], [["including", 41.75, 42.15], ["F-22", 42.15, 42.93], ["fighters", 42.93, 43.49]], [["at", 43.49, 44.23], ["Joint", 44.23, 44.53], ["Base", 44.53, 44.97]], [["Elmendorf", 44.97, 45.79], ["Richardson", 45.79, 46.27], ["near", 46.27, 46.83]], [["Anchorage.", 46.83, 47.29]]], "ep": "/engine/ep2/index.html"};
+const ifr=document.getElementById('ep'),bx=document.getElementById('bg').getContext('2d'),capE=document.getElementById('cap'),hookE=document.getElementById('hook'),endE=document.getElementById('end');
+hookE.innerHTML=`${C.hook[0]}<br><span class="y">${C.hook[1]}</span>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const READY=new Promise(res=>{ifr.addEventListener('load',async()=>{const w=ifr.contentWindow;while(!w.__render)await sleep(50);await w.document.fonts.ready;
+ while(![...w.document.images].every(i=>i.complete))await sleep(100);await document.fonts.ready;res();});ifr.src=C.ep;});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-x,3);
+let lastChunk=-2,lastOn=-1;
+window.__render=async ts=>{await READY;
+ let g=C.segs[C.segs.length-1];for(const s of C.segs){if(ts<s[2]+(s[1]-s[0])){g=s;break;}}
+ ifr.contentWindow.__render(Math.min(g[1],g[0]+(ts-g[2])));
+ const cv=ifr.contentDocument.getElementById('cv'),cw=cv.height*270/480;bx.filter='blur(10px) brightness(.45) saturate(1.25)';bx.drawImage(cv,(cv.width-cw)/2,0,cw,cv.height,-16,-16,302,512);
+ const k=clamp(ts/.45,0,1);hookE.style.transform=`scale(${.82+.18*ease(k)})`;hookE.style.opacity=k;
+ let ci=-1;for(let i=0;i<C.chunks.length;i++){if(ts>=C.chunks[i][0][1]-.05)ci=i;}
+ const ch=ci>=0?C.chunks[ci]:null,next=ci+1<C.chunks.length?C.chunks[ci+1][0][1]:C.dur,show=ch&&ts<Math.max(ch[ch.length-1][2]+.5,0)&&ts<next+.01;
+ const on=ch?ch.filter(w=>ts>=w[1]-.03).length:0;
+ if(ci!==lastChunk||on!==lastOn){capE.innerHTML=show?ch.map((w,j)=>`<span class="${j<on&&j===on-1?'on':''}">${w[0].toUpperCase()}</span>`).join(' '):'';lastChunk=ci;lastOn=on;}
+ capE.style.opacity=show?1:0;
+ endE.style.opacity=clamp((ts-(C.dur-2.2))/.35,0,1);
+};
+window.__DUR=C.dur;
+</script></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Atlas Short</title>
+<!-- Vertical Short wrapper: filled by tools/make_shorts_wrap.py (CFG). Layout in 1080x1920 units; capture at SCALE 4/3 -> 1440x2560. -->
+<style>
+@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#02040a}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(#02040acc,#02040a55 30%,#02040a55 70%,#02040add)}
+#hook{position:absolute;left:40px;right:40px;top:215px;text-align:center;font:124px/1.02 Anton;letter-spacing:1px;color:#fff;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #000a);transform-origin:50% 60%}
+#hook .y{color:#ffd23f}
+#band{position:absolute;left:0;top:596px;width:1080px;height:608px;overflow:hidden;box-shadow:0 0 0 4px #ffffff22,0 30px 80px #000}
+#ep{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform:scale(.5625);transform-origin:0 0}
+#cap{position:absolute;left:30px;right:30px;top:1262px;text-align:center;font:94px/1.08 Anton;color:#fff;letter-spacing:1px;
+ -webkit-text-stroke:12px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #000b)}
+#cap .on{color:#ffd23f}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,4,10,.82)}
+#end .a{font:120px/1 Anton;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#end .b{font:120px/1 Anton;color:#ffd23f;-webkit-text-stroke:12px #000;paint-order:stroke fill;margin-top:14px}
+#end .c{font:34px Archivo;letter-spacing:10px;color:#fff;margin-top:40px}
+</style></head><body>
+<canvas id="bg" width="270" height="480"></canvas><div id="shade"></div>
+<div id="hook"></div>
+<div id="band"><iframe id="ep"></iframe></div>
+<div id="cap"></div>
+<div id="end"><div class="a">FULL VIDEO</div><div class="b">ON THE CHANNEL</div><div class="c">ATLAS UNBELIEVABLE</div></div>
+<script>
+const C={"id": "s07", "hook": ["WHY CHINA GUARDS", "FROZEN MOUNTAINS"], "segs": [[419.93, 476.05, 0.0]], "dur": 57.92, "chunks": [[["To", 0.05, 0.89], ["the", 0.89, 1.27], ["southwest", 1.27, 1.77]], [["stands", 1.77, 2.53], ["the", 2.53, 2.79], ["opposite,", 2.79, 3.25]], [["the", 3.97, 3.99], ["Himalayas,", 3.99, 4.65]], [["the", 5.09, 5.35], ["strongest", 5.35, 5.75], ["natural", 5.75, 6.33]], [["wall", 6.33, 6.71], ["any", 6.71, 7.07], ["country", 7.07, 7.41]], [["could", 7.41, 7.69], ["hope", 7.69, 7.91], ["for.", 7.91, 8.35]], [["But", 8.91, 9.15], ["China", 9.15, 9.53], ["and", 9.53, 9.83]], [["India", 9.83, 10.31], ["have", 10.31, 10.93], ["never", 10.93, 11.21]], [["agreed", 11.21, 11.67], ["where", 11.67, 12.01], ["the", 12.01, 12.15]], [["border", 12.15, 12.43], ["actually", 12.43, 12.91], ["runs.", 12.91, 13.43]], [["They", 14.17, 14.45], ["fought", 14.45, 14.71], ["a", 14.71, 14.89]], [["war", 14.89, 15.13], ["over", 15.13, 15.49], ["it", 15.49, 15.69]], [["in", 15.69, 15.83], ["1962,", 15.83, 16.81]], [["and", 17.61, 17.75], ["their", 17.75, 17.93], ["troops", 17.93, 18.29]], [["clashed", 18.29, 18.69], ["again", 18.69, 19.13], ["in", 19.13, 19.75]], [["the", 19.75, 20.03], ["Galwan", 20.03, 20.37], ["Valley", 20.37, 20.75]], [["in", 20.75, 21.37], ["2020.", 21.37, 21.85]], [["Why", 23.01, 23.19], ["does", 23.19, 23.39], ["China", 23.39, 23.73]], [["care", 23.73, 24.03], ["so", 24.03, 24.33], ["much", 24.33, 24.67]], [["about", 24.67, 25.21], ["a", 25.21, 25.41], ["frozen", 25.41, 25.79]], [["mountain", 25.79, 26.15], ["line?", 26.15, 26.63]], [["Because", 27.21, 27.55], ["of", 27.55, 27.73], ["water.", 27.73, 28.09]], [["The", 28.09, 28.83], ["Tibetan", 28.83, 29.13], ["Plateau", 29.13, 29.89]], [["is", 29.89, 30.29], ["often", 30.29, 30.59], ["called", 30.59, 30.97]], [["the", 30.97, 31.17], ["Water", 31.17, 31.49], ["Tower", 31.49, 31.79]], [["of", 31.79, 32.11], ["Asia.", 32.11, 32.53]], [["The", 33.19, 33.39], ["Yangtze", 33.39, 33.85], ["and", 33.85, 34.05]], [["Yellow", 34.05, 34.25], ["Rivers", 34.25, 34.69], ["both", 34.69, 35.01]], [["begin", 35.01, 35.41], ["there,", 35.41, 35.81]], [["and", 36.17, 36.39], ["flow", 36.39, 36.59], ["down", 36.59, 37.05]], [["into", 37.05, 37.39], ["China's", 37.39, 37.93], ["heartland.", 37.93, 38.49]], [["The", 38.99, 39.17], ["Yangtze", 39.17, 39.63], ["Basin", 39.63, 40.05]], [["alone", 40.05, 40.45], ["grows", 40.45, 41.17], ["around", 41.17, 41.53]], [["two-thirds", 41.53, 42.17], ["of", 42.17, 42.45], ["China's", 42.45, 42.97]], [["rice,", 42.97, 43.19]], [["and", 43.81, 43.99], ["produces", 43.99, 44.43], ["roughly", 44.43, 45.01]], [["40%", 45.01, 46.13], ["of", 46.13, 46.43], ["its", 46.43, 46.59]], [["economy.", 46.59, 46.99]], [["The", 47.75, 47.97], ["same", 47.97, 48.25], ["plateau", 48.25, 48.75]], [["also", 48.75, 49.55], ["feeds", 49.55, 50.03], ["India.", 50.03, 50.51]], [["The", 51.03, 51.15], ["Indus,", 51.15, 51.61]], [["the", 52.09, 52.23], ["Brahmaputra,", 52.23, 52.89]], [["and", 53.31, 53.59], ["the", 53.59, 53.77], ["Sutlej", 53.77, 54.29]], [["all", 54.29, 54.83], ["start", 54.83, 55.19], ["in", 55.19, 55.45]], [["Tibet.", 55.45, 55.77]]], "ep": "/engine/ep2/index.html"};
+const ifr=document.getElementById('ep'),bx=document.getElementById('bg').getContext('2d'),capE=document.getElementById('cap'),hookE=document.getElementById('hook'),endE=document.getElementById('end');
+hookE.innerHTML=`${C.hook[0]}<br><span class="y">${C.hook[1]}</span>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const READY=new Promise(res=>{ifr.addEventListener('load',async()=>{const w=ifr.contentWindow;while(!w.__render)await sleep(50);await w.document.fonts.ready;
+ while(![...w.document.images].every(i=>i.complete))await sleep(100);await document.fonts.ready;res();});ifr.src=C.ep;});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-x,3);
+let lastChunk=-2,lastOn=-1;
+window.__render=async ts=>{await READY;
+ let g=C.segs[C.segs.length-1];for(const s of C.segs){if(ts<s[2]+(s[1]-s[0])){g=s;break;}}
+ ifr.contentWindow.__render(Math.min(g[1],g[0]+(ts-g[2])));
+ const cv=ifr.contentDocument.getElementById('cv'),cw=cv.height*270/480;bx.filter='blur(10px) brightness(.45) saturate(1.25)';bx.drawImage(cv,(cv.width-cw)/2,0,cw,cv.height,-16,-16,302,512);
+ const k=clamp(ts/.45,0,1);hookE.style.transform=`scale(${.82+.18*ease(k)})`;hookE.style.opacity=k;
+ let ci=-1;for(let i=0;i<C.chunks.length;i++){if(ts>=C.chunks[i][0][1]-.05)ci=i;}
+ const ch=ci>=0?C.chunks[ci]:null,next=ci+1<C.chunks.length?C.chunks[ci+1][0][1]:C.dur,show=ch&&ts<Math.max(ch[ch.length-1][2]+.5,0)&&ts<next+.01;
+ const on=ch?ch.filter(w=>ts>=w[1]-.03).length:0;
+ if(ci!==lastChunk||on!==lastOn){capE.innerHTML=show?ch.map((w,j)=>`<span class="${j<on&&j===on-1?'on':''}">${w[0].toUpperCase()}</span>`).join(' '):'';lastChunk=ci;lastOn=on;}
+ capE.style.opacity=show?1:0;
+ endE.style.opacity=clamp((ts-(C.dur-2.2))/.35,0,1);
+};
+window.__DUR=C.dur;
+</script></body></html>

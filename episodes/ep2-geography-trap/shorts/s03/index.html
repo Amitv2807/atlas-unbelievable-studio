@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Atlas Short</title>
+<!-- Vertical Short wrapper: filled by tools/make_shorts_wrap.py (CFG). Layout in 1080x1920 units; capture at SCALE 4/3 -> 1440x2560. -->
+<style>
+@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#02040a}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(#02040acc,#02040a55 30%,#02040a55 70%,#02040add)}
+#hook{position:absolute;left:40px;right:40px;top:215px;text-align:center;font:124px/1.02 Anton;letter-spacing:1px;color:#fff;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #000a);transform-origin:50% 60%}
+#hook .y{color:#ffd23f}
+#band{position:absolute;left:0;top:596px;width:1080px;height:608px;overflow:hidden;box-shadow:0 0 0 4px #ffffff22,0 30px 80px #000}
+#ep{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform:scale(.5625);transform-origin:0 0}
+#cap{position:absolute;left:30px;right:30px;top:1262px;text-align:center;font:94px/1.08 Anton;color:#fff;letter-spacing:1px;
+ -webkit-text-stroke:12px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #000b)}
+#cap .on{color:#ffd23f}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,4,10,.82)}
+#end .a{font:120px/1 Anton;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#end .b{font:120px/1 Anton;color:#ffd23f;-webkit-text-stroke:12px #000;paint-order:stroke fill;margin-top:14px}
+#end .c{font:34px Archivo;letter-spacing:10px;color:#fff;margin-top:40px}
+</style></head><body>
+<canvas id="bg" width="270" height="480"></canvas><div id="shade"></div>
+<div id="hook"></div>
+<div id="band"><iframe id="ep"></iframe></div>
+<div id="cap"></div>
+<div id="end"><div class="a">FULL VIDEO</div><div class="b">ON THE CHANNEL</div><div class="c">ATLAS UNBELIEVABLE</div></div>
+<script>
+const C={"id": "s03", "hook": ["RUSSIA'S", "NATO PROBLEM"], "segs": [[37.39, 90.91, 0.0]], "dur": 55.32, "chunks": [[["Start", 0.05, 0.45], ["with", 0.45, 0.67], ["land.", 0.67, 1.03]], [["Russia", 1.87, 2.35], ["and", 2.35, 2.61], ["China", 2.61, 3.07]], [["each", 3.07, 3.71], ["share", 3.71, 4.09], ["a", 4.09, 4.27]], [["land", 4.27, 4.63], ["border", 4.63, 4.99], ["with", 4.99, 5.55]], [["14", 5.55, 6.07], ["countries,", 6.07, 6.63]], [["more", 7.43, 7.71], ["than", 7.71, 7.87], ["any", 7.87, 8.15]], [["other", 8.15, 8.35], ["nation", 8.35, 8.67], ["on", 8.67, 8.95]], [["Earth.", 8.95, 9.17]], [["Every", 9.79, 10.19], ["one", 10.19, 10.45], ["of", 10.45, 10.57]], [["those", 10.57, 10.79], ["borders", 10.79, 11.21], ["has", 11.21, 11.51]], [["to", 11.51, 11.67], ["be", 11.67, 11.81], ["watched,", 11.81, 12.21]], [["patrolled", 12.73, 13.15], ["and,", 13.15, 13.87]], [["if", 13.95, 14.03], ["necessary,", 14.03, 14.57]], [["defended.", 15.19, 15.61]], [["And", 16.33, 16.49], ["that", 16.49, 16.67], ["costs", 16.67, 16.97]], [["money", 16.97, 17.41], ["that", 17.41, 17.91], ["can't", 17.91, 18.27]], [["be", 18.27, 18.39], ["spent", 18.39, 18.65], ["on", 18.65, 18.85]], [["anything", 18.85, 19.21], ["else.", 19.21, 19.63]], [["For", 20.79, 20.99], ["Moscow,", 20.99, 21.31]], [["the", 21.87, 21.99], ["most", 21.99, 22.19], ["worrying", 22.19, 22.63]], [["stretch", 22.63, 23.07], ["is", 23.07, 23.73], ["in", 23.73, 23.89]], [["the", 23.89, 24.01], ["West.", 24.01, 24.35]], [["Six", 25.19, 25.35], ["of", 25.35, 25.59], ["Russia's", 25.59, 26.05]], [["neighbors", 26.05, 26.31], ["are", 26.31, 27.07], ["now", 27.07, 27.29]], [["NATO", 27.29, 27.71], ["members.", 27.71, 28.15]], [["Norway,", 29.09, 29.23]], [["Finland,", 30.05, 30.05]], [["Estonia,", 30.65, 30.99]], [["Latvia,", 31.85, 32.09]], [["Lithuania", 32.65, 33.11], ["and", 33.11, 33.95], ["Poland.", 33.95, 34.35]], [["When", 34.35, 35.25], ["Finland", 35.25, 35.63], ["joined", 35.63, 36.07]], [["the", 36.07, 36.27], ["alliance", 36.27, 36.65], ["in", 36.65, 36.95]], [["2023,", 36.95, 37.97]], [["it", 38.63, 38.69], ["added", 38.69, 39.01], ["more", 39.01, 39.25]], [["than", 39.25, 39.49], ["1300", 39.49, 40.17], ["kilometers", 40.17, 40.77]], [["to", 40.77, 41.57], ["that", 41.57, 41.77], ["frontier", 41.77, 42.29]], [["on", 42.29, 42.99], ["its", 42.99, 43.17], ["own.", 43.17, 43.61]], [["Altogether,", 44.25, 44.75]], [["Russia", 45.27, 45.47], ["now", 45.47, 45.81], ["faces", 45.81, 46.31]], [["NATO", 46.31, 46.81], ["across", 46.81, 47.65], ["roughly", 47.65, 48.21]], [["2500", 48.21, 48.93], ["kilometers", 48.93, 50.05], ["of", 50.05, 50.33]], [["land,", 50.33, 50.75]], [["from", 51.11, 51.49], ["the", 51.49, 51.79], ["Arctic", 51.79, 52.07]], [["to", 52.07, 52.67], ["the", 52.67, 52.83], ["Baltic.", 52.83, 53.17]]], "ep": "/engine/ep2/index.html"};
+const ifr=document.getElementById('ep'),bx=document.getElementById('bg').getContext('2d'),capE=document.getElementById('cap'),hookE=document.getElementById('hook'),endE=document.getElementById('end');
+hookE.innerHTML=`${C.hook[0]}<br><span class="y">${C.hook[1]}</span>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const READY=new Promise(res=>{ifr.addEventListener('load',async()=>{const w=ifr.contentWindow;while(!w.__render)await sleep(50);await w.document.fonts.ready;
+ while(![...w.document.images].every(i=>i.complete))await sleep(100);await document.fonts.ready;res();});ifr.src=C.ep;});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-x,3);
+let lastChunk=-2,lastOn=-1;
+window.__render=async ts=>{await READY;
+ let g=C.segs[C.segs.length-1];for(const s of C.segs){if(ts<s[2]+(s[1]-s[0])){g=s;break;}}
+ ifr.contentWindow.__render(Math.min(g[1],g[0]+(ts-g[2])));
+ const cv=ifr.contentDocument.getElementById('cv'),cw=cv.height*270/480;bx.filter='blur(10px) brightness(.45) saturate(1.25)';bx.drawImage(cv,(cv.width-cw)/2,0,cw,cv.height,-16,-16,302,512);
+ const k=clamp(ts/.45,0,1);hookE.style.transform=`scale(${.82+.18*ease(k)})`;hookE.style.opacity=k;
+ let ci=-1;for(let i=0;i<C.chunks.length;i++){if(ts>=C.chunks[i][0][1]-.05)ci=i;}
+ const ch=ci>=0?C.chunks[ci]:null,next=ci+1<C.chunks.length?C.chunks[ci+1][0][1]:C.dur,show=ch&&ts<Math.max(ch[ch.length-1][2]+.5,0)&&ts<next+.01;
+ const on=ch?ch.filter(w=>ts>=w[1]-.03).length:0;
+ if(ci!==lastChunk||on!==lastOn){capE.innerHTML=show?ch.map((w,j)=>`<span class="${j<on&&j===on-1?'on':''}">${w[0].toUpperCase()}</span>`).join(' '):'';lastChunk=ci;lastOn=on;}
+ capE.style.opacity=show?1:0;
+ endE.style.opacity=clamp((ts-(C.dur-2.2))/.35,0,1);
+};
+window.__DUR=C.dur;
+</script></body></html>

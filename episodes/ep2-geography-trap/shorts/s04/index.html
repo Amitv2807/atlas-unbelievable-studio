@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Atlas Short</title>
+<!-- Vertical Short wrapper: filled by tools/make_shorts_wrap.py (CFG). Layout in 1080x1920 units; capture at SCALE 4/3 -> 1440x2560. -->
+<style>
+@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#02040a}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(#02040acc,#02040a55 30%,#02040a55 70%,#02040add)}
+#hook{position:absolute;left:40px;right:40px;top:215px;text-align:center;font:124px/1.02 Anton;letter-spacing:1px;color:#fff;
+ -webkit-text-stroke:14px #000;paint-order:stroke fill;filter:drop-shadow(0 10px 0 #000a);transform-origin:50% 60%}
+#hook .y{color:#ffd23f}
+#band{position:absolute;left:0;top:596px;width:1080px;height:608px;overflow:hidden;box-shadow:0 0 0 4px #ffffff22,0 30px 80px #000}
+#ep{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform:scale(.5625);transform-origin:0 0}
+#cap{position:absolute;left:30px;right:30px;top:1262px;text-align:center;font:94px/1.08 Anton;color:#fff;letter-spacing:1px;
+ -webkit-text-stroke:12px #000;paint-order:stroke fill;filter:drop-shadow(0 8px 0 #000b)}
+#cap .on{color:#ffd23f}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(2,4,10,.82)}
+#end .a{font:120px/1 Anton;color:#fff;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#end .b{font:120px/1 Anton;color:#ffd23f;-webkit-text-stroke:12px #000;paint-order:stroke fill;margin-top:14px}
+#end .c{font:34px Archivo;letter-spacing:10px;color:#fff;margin-top:40px}
+</style></head><body>
+<canvas id="bg" width="270" height="480"></canvas><div id="shade"></div>
+<div id="hook"></div>
+<div id="band"><iframe id="ep"></iframe></div>
+<div id="cap"></div>
+<div id="end"><div class="a">FULL VIDEO</div><div class="b">ON THE CHANNEL</div><div class="c">ATLAS UNBELIEVABLE</div></div>
+<script>
+const C={"id": "s04", "hook": ["RUSSIA'S", "OCEAN PROBLEM"], "segs": [[1011.56, 1032.88, 0.0], [1042.76, 1078.62, 21.32]], "dur": 58.98, "chunks": [[["Russia", 0.05, 0.29], ["shows", 0.29, 0.71], ["just", 0.71, 1.09]], [["how", 1.09, 1.37], ["trapped", 1.37, 1.75], ["a", 1.75, 1.93]], [["land", 1.93, 2.25], ["power", 2.25, 2.53], ["can", 2.53, 2.79]], [["be", 2.79, 3.07], ["at", 3.07, 3.29], ["sea.", 3.29, 3.65]], [["It", 4.29, 4.55], ["has", 4.55, 4.75], ["one", 4.75, 4.95]], [["of", 4.95, 5.07], ["the", 5.07, 5.19], ["longest", 5.19, 5.61]], [["coastlines", 5.61, 6.27], ["in", 6.27, 6.51], ["the", 6.51, 6.63]], [["world,", 6.63, 6.97]], [["but", 7.55, 7.89], ["the", 7.89, 8.03], ["great", 8.03, 8.25]], [["majority", 8.25, 8.61], ["of", 8.61, 8.95], ["it", 8.95, 9.11]], [["faces", 9.11, 9.41], ["the", 9.41, 9.75], ["Arctic", 9.75, 10.13]], [["Ocean,", 10.13, 10.59]], [["frozen", 11.45, 11.55], ["for", 11.55, 11.97], ["much", 11.97, 12.15]], [["of", 12.15, 12.33], ["the", 12.33, 12.47], ["year.", 12.47, 12.79]], [["Ever", 12.79, 13.97], ["since", 13.97, 14.27], ["Peter", 14.27, 14.65]], [["the", 14.65, 14.83], ["Great,", 14.83, 15.15]], [["Russian", 15.77, 16.03], ["rulers", 16.03, 16.45], ["have", 16.45, 16.81]], [["dreamed", 16.81, 17.21], ["of", 17.21, 17.45], ["a", 17.45, 17.61]], [["warm", 17.61, 17.91], ["water", 17.91, 18.27], ["port", 18.27, 18.63]], [["with", 18.63, 19.27], ["open", 19.27, 19.67], ["access", 19.67, 20.13]], [["to", 20.13, 20.39], ["the", 20.39, 20.51], ["world.", 20.51, 20.97]], [["In", 21.37, 21.53], ["the", 21.53, 21.71], ["south,", 21.71, 22.03]], [["Novorossiysk", 22.79, 23.59], ["and", 23.59, 24.05], ["Sevastopol", 24.05, 24.73]], [["in", 24.73, 25.15], ["occupied", 25.15, 25.67], ["Crimea", 25.67, 26.21]], [["never", 26.21, 27.13], ["freeze,", 27.13, 27.55]], [["but", 28.27, 28.53], ["they", 28.53, 28.71], ["sit", 28.71, 28.97]], [["inside", 28.97, 29.47], ["the", 29.47, 29.73], ["Black", 29.73, 29.95]], [["Sea.", 29.95, 30.33]], [["To", 31.27, 31.61], ["reach", 31.61, 31.83], ["the", 31.83, 32.05]], [["open", 32.05, 32.37], ["ocean", 32.37, 32.75], ["from", 32.75, 32.99]], [["there,", 32.99, 33.35]], [["a", 33.89, 34.07], ["ship", 34.07, 34.29], ["must", 34.29, 34.51]], [["pass", 34.51, 34.87], ["the", 34.87, 35.09], ["Bosphorus", 35.09, 35.59]], [["and", 35.59, 36.39], ["the", 36.39, 36.69], ["Dardanelles,", 36.69, 37.49]], [["both", 37.79, 38.07], ["controlled", 38.07, 38.57], ["by", 38.57, 38.91]], [["Turkey.", 38.91, 39.31]], [["Then", 40.13, 40.35], ["it", 40.35, 40.51], ["faces", 40.51, 40.83]], [["a", 40.83, 41.03], ["choice,", 41.03, 41.39]], [["south", 42.29, 42.43], ["through", 42.43, 42.75], ["the", 42.75, 42.91]], [["Suez", 42.91, 43.27], ["Canal", 43.27, 43.67], ["and", 43.67, 44.49]], [["the", 44.49, 44.65], ["narrow", 44.65, 44.99], ["Bab", 44.99, 45.33]], [["el", 45.33, 45.63], ["Mandeb", 45.63, 46.17], ["at", 46.17, 46.75]], [["the", 46.75, 46.95], ["mouth", 46.95, 47.13], ["of", 47.13, 47.33]], [["the", 47.33, 47.47], ["Red", 47.47, 47.63], ["Sea,", 47.63, 48.05]], [["or", 48.67, 48.91], ["west", 48.91, 49.31], ["through", 49.31, 49.97]], [["the", 49.97, 50.15], ["Strait", 50.15, 50.39], ["of", 50.39, 50.59]], [["Gibraltar,", 50.59, 51.09]], [["overlooked", 51.79, 52.15], ["by", 52.15, 52.45], ["Spain", 52.45, 52.99]], [["and", 52.99, 53.63], ["the", 53.63, 53.75], ["British", 53.75, 54.01]], [["base", 54.01, 54.35], ["at", 54.35, 54.61], ["Gibraltar,", 54.61, 54.99]], [["both", 55.81, 56.01], ["NATO", 56.01, 56.43], ["members.", 56.43, 56.83]]], "ep": "/engine/ep2/index.html"};
+const ifr=document.getElementById('ep'),bx=document.getElementById('bg').getContext('2d'),capE=document.getElementById('cap'),hookE=document.getElementById('hook'),endE=document.getElementById('end');
+hookE.innerHTML=`${C.hook[0]}<br><span class="y">${C.hook[1]}</span>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const READY=new Promise(res=>{ifr.addEventListener('load',async()=>{const w=ifr.contentWindow;while(!w.__render)await sleep(50);await w.document.fonts.ready;
+ while(![...w.document.images].every(i=>i.complete))await sleep(100);await document.fonts.ready;res();});ifr.src=C.ep;});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-x,3);
+let lastChunk=-2,lastOn=-1;
+window.__render=async ts=>{await READY;
+ let g=C.segs[C.segs.length-1];for(const s of C.segs){if(ts<s[2]+(s[1]-s[0])){g=s;break;}}
+ ifr.contentWindow.__render(Math.min(g[1],g[0]+(ts-g[2])));
+ const cv=ifr.contentDocument.getElementById('cv'),cw=cv.height*270/480;bx.filter='blur(10px) brightness(.45) saturate(1.25)';bx.drawImage(cv,(cv.width-cw)/2,0,cw,cv.height,-16,-16,302,512);
+ const k=clamp(ts/.45,0,1);hookE.style.transform=`scale(${.82+.18*ease(k)})`;hookE.style.opacity=k;
+ let ci=-1;for(let i=0;i<C.chunks.length;i++){if(ts>=C.chunks[i][0][1]-.05)ci=i;}
+ const ch=ci>=0?C.chunks[ci]:null,next=ci+1<C.chunks.length?C.chunks[ci+1][0][1]:C.dur,show=ch&&ts<Math.max(ch[ch.length-1][2]+.5,0)&&ts<next+.01;
+ const on=ch?ch.filter(w=>ts>=w[1]-.03).length:0;
+ if(ci!==lastChunk||on!==lastOn){capE.innerHTML=show?ch.map((w,j)=>`<span class="${j<on&&j===on-1?'on':''}">${w[0].toUpperCase()}</span>`).join(' '):'';lastChunk=ci;lastOn=on;}
+ capE.style.opacity=show?1:0;
+ endE.style.opacity=clamp((ts-(C.dur-2.2))/.35,0,1);
+};
+window.__DUR=C.dur;
+</script></body></html>
