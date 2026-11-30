@@ -27,10 +27,14 @@ Needs a finished episode: its composition (`engine/epN/`), `vo/words.json`, `ass
   Then `look.py --expect-audio` on each.
 
 ## 4. Thumbnails (1080×1920)
-- `node tools/sclean.js '[["s01",12],...]' THUMBS_DIR` captures clean frames (overlays hidden).
-- Fill `thumbs.html` (headline line 1 white, line 2 yellow, yellow sticker; see `episodes/ep1/shorts/thumbs/thumbs.html`) →
-  `node tools/sthumbs.js THUMBS_DIR`.
-- Avoid frames where in-video big text sits behind the headline.
+- **Owner rule (Nov 2026): design every Short's thumbnail; never use a frame grab from the clip.**
+- One HTML file per Short, `shorts/thumbs/sNN-thumb.html`, drawn on a 1080×1920 canvas. Models: `episodes/ep2-geography-trap/shorts/thumbs/s06/s07/s08-thumb.html`.
+  - Hook at top: line 1 white, line 2 yellow, Anton ~140 px with a black stroke.
+  - One visual metaphor for the Short's point (two fleets facing off; flags on rival peaks; a flag-filled country between two oceans).
+  - Flags for instant recognition.
+  - At most two yellow stickers carrying numbers from the script.
+  - Keep the bottom ~250 px clear for the YouTube UI.
+- Wait for `document.fonts.load(...)` before drawing canvas text, then screenshot `#t` with Playwright to `sNN-thumb.jpg`.
 
 ## 5. Upload text
 Per Short: question-style title with emoji + #shorts, 1–2 sentence description, 5 tags, the matching thumbnail, **Related video = the episode**,

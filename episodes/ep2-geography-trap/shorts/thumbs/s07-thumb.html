@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Shorts thumbnail s07 "WHY CHINA GUARDS FROZEN MOUNTAINS": India vs China flags on Himalayan peaks, rivers flowing to both sides. 1080x1920. -->
+<style>@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.h{position:absolute;left:0;right:0;text-align:center;font:136px/1 Anton;letter-spacing:2px;-webkit-text-stroke:16px #000;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}
+.st{position:absolute;background:#ffe03a;border:7px solid #000;border-radius:16px;padding:6px 24px 10px;font:84px/1 Anton;color:#000;box-shadow:0 10px 0 #000a;white-space:nowrap}
+.st small{display:block;font:28px Archivo;letter-spacing:2px;margin-top:6px}
+</style></head><body><div id="t"><canvas id="c" width="1080" height="1920"></canvas>
+<div class="h" style="top:150px;color:#fff">WHY CHINA GUARDS</div><div class="h" style="top:300px;color:#ffd23f">FROZEN MOUNTAINS</div>
+<div class="st" style="left:50%;top:1290px;transform:translate(-50%,0) rotate(-3deg);text-align:center">ASIA'S WATER TOWER<small>RIVERS FOR CHINA AND INDIA</small></div>
+<div class="st" style="right:40px;top:1030px;transform:rotate(4deg);font-size:64px">WAR 1962<small>CLASH IN GALWAN 2020</small></div>
+</div><script>
+const c=document.getElementById('c').getContext('2d'),W=1080,H=1920;
+const CHN=(g,w,h)=>{g.fillStyle='#ee1c25';g.fillRect(0,0,w,h);g.fillStyle='#ffde00';const s=(x,y,r,o)=>{g.beginPath();for(let i=0;i<10;i++){const a=o-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();};
+ s(w*.167,h*.25,h*.15,0);[[.333,.1],[.4,.2],[.4,.35],[.333,.45]].forEach(([u,v],i)=>s(w*u,h*v,h*.05,.4+i*.3));};
+const IND=(g,w,h)=>{g.fillStyle='#ff9933';g.fillRect(0,0,w,h/3);g.fillStyle='#fff';g.fillRect(0,h/3,w,h/3+1);g.fillStyle='#138808';g.fillRect(0,2*h/3,w,h/3+1);
+ const r=h*.13;g.strokeStyle='#000080';g.lineWidth=2.5;g.beginPath();g.arc(w/2,h/2,r,0,7);g.stroke();for(let i=0;i<24;i++){const a=i*Math.PI/12;g.beginPath();g.moveTo(w/2,h/2);g.lineTo(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r);g.lineWidth=1.2;g.stroke();}};
+function flag(px,py,w,h,draw,ph,pole){const fc=document.createElement('canvas');fc.width=w;fc.height=h;draw(fc.getContext('2d'),w,h);
+ c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=16;c.strokeStyle='#eee';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(px,py-8);c.lineTo(px,py+h+pole);c.stroke();c.restore();
+ const wv=u=>Math.sin(u*Math.PI*2.1+ph)*16*Math.min(1,u*2.5);
+ for(let i=0;i<w;i+=2){const u=i/w,s=Math.cos(u*Math.PI*2.1+ph)*Math.min(1,u*2.5);c.drawImage(fc,i,0,2,h,px+i,py+wv(u),2.6,h);c.fillStyle=s>0?`rgba(255,255,255,${s*.16})`:`rgba(0,0,0,${-s*.3})`;c.fillRect(px+i,py+wv(u),2.6,h);}}
+(async()=>{await document.fonts.load('84px Anton');
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05070f');g.addColorStop(.28,'#0b1a3a');g.addColorStop(.55,'#3a5f8f');g.addColorStop(.72,'#9fb8d6');g.addColorStop(1,'#203a24');c.fillStyle=g;c.fillRect(0,0,W,H);
+ // far range
+ const range=(pts,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(const [x,y] of pts)c.lineTo(x,y);c.lineTo(W,H);c.closePath();c.fill();};
+ range([[0,1150],[120,1010],[200,1080],[330,960],[430,1060],[560,930],[690,1040],[800,950],[930,1070],[1080,990]],'#55708f');
+ // main peaks (India peak left, China peak right)
+ const MP=[[0,1380],[90,1240],[170,1290],[300,860],[380,1000],[450,960],[540,1120],[640,1010],[790,800],[880,960],[960,920],[1080,1150]];
+ const mg=c.createLinearGradient(0,800,0,1500);mg.addColorStop(0,'#8a96a8');mg.addColorStop(1,'#2a3442');range(MP,'#3b4658');c.save();c.beginPath();c.moveTo(0,H);for(const [x,y] of MP)c.lineTo(x,y);c.lineTo(W,H);c.closePath();c.clip();
+ c.fillStyle=mg;c.fillRect(0,780,W,800);
+ // snow above a jagged snowline
+ c.fillStyle='#f4f8ff';c.beginPath();c.moveTo(0,780);c.lineTo(W,780);for(let x=W;x>=0;x-=30)c.lineTo(x,1010+Math.sin(x*.05)*40+Math.sin(x*.13)*25);c.closePath();c.fill();
+ c.fillStyle='rgba(120,150,190,.35)';for(let i=0;i<MP.length-1;i++){const [x0,y0]=MP[i],[x1,y1]=MP[i+1];if(y1<y0){c.beginPath();c.moveTo(x1,y1);c.lineTo(x1+40,y1+260);c.lineTo(x1+90,y1+260);c.closePath();c.fill();}}c.restore();
+ // rivers flowing to both sides
+ const river=(pts,w)=>{c.save();c.strokeStyle='#3da9ff';c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.shadowColor='#3da9ff';c.shadowBlur=26;c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length-1;i+=2)c.quadraticCurveTo(...pts[i],...pts[i+1]);c.stroke();
+  c.shadowBlur=0;c.strokeStyle='#cfeaff';c.lineWidth=w*.3;c.stroke();c.restore();};
+ river([[520,1060],[430,1250],[300,1330],[160,1420],[-20,1600]],22);river([[600,1080],[700,1260],[820,1340],[960,1440],[1100,1620]],22);river([[560,1100],[540,1380],[560,1700]],16);
+ // ground
+ c.fillStyle='#0f1f14';c.beginPath();c.moveTo(0,1640);for(let x=0;x<=W;x+=20)c.lineTo(x,1640+Math.sin(x*.02)*14);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
+ flag(300,640,230,154,IND,.3,60);flag(790,580,230,154,CHN,1.5,60);
+ window.ready=true;})();
+</script></body></html>

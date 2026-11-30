@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Shorts thumbnail s08 "AMERICA WON THE MAP LOTTERY": flag-filled USA between two oceans, gold jackpot glow. 1080x1920. -->
+<script src="/engine/ep2/assets/d3-array.min.js"></script><script src="/engine/ep2/assets/d3-geo.min.js"></script><script src="/engine/ep2/assets/geo.js"></script>
+<style>@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.h{position:absolute;left:0;right:0;text-align:center;font:146px/1 Anton;letter-spacing:2px;-webkit-text-stroke:16px #000;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}
+.st{position:absolute;background:#ffe03a;border:7px solid #000;border-radius:16px;padding:6px 24px 10px;font:80px/1 Anton;color:#000;box-shadow:0 10px 0 #000a;white-space:nowrap}
+.st small{display:block;font:28px Archivo;letter-spacing:2px;margin-top:6px}
+.oc{position:absolute;font:52px Anton;letter-spacing:6px;color:#bfe6ff;-webkit-text-stroke:8px #00203a;paint-order:stroke fill}
+</style></head><body><div id="t"><canvas id="c" width="1080" height="1920"></canvas>
+<div class="h" style="top:150px;color:#fff">AMERICA WON</div><div class="h" style="top:310px;color:#ffd23f">THE MAP LOTTERY</div>
+<div class="oc" style="left:40px;top:1000px;transform:rotate(-90deg);transform-origin:left top">PACIFIC</div>
+<div class="oc" style="right:40px;top:760px;transform:rotate(90deg);transform-origin:right top">ATLANTIC</div>
+<div class="st" style="left:70px;top:1330px;transform:rotate(-4deg)">2 OCEANS<small>NO RIVAL NEARBY</small></div>
+<div class="st" style="right:70px;top:1480px;transform:rotate(3deg);text-align:right">ONLY 2<br>NEIGHBOURS<small>ONE A CLOSE ALLY</small></div>
+</div><script>
+const c=document.getElementById('c').getContext('2d'),W=1080,H=1920;
+(async()=>{await document.fonts.load('80px Anton');
+ // ocean
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#03060f');g.addColorStop(.25,'#06264a');g.addColorStop(.6,'#0a4f86');g.addColorStop(1,'#04203d');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=3;for(let i=0;i<24;i++){const y=560+i*50;c.beginPath();for(let x=0;x<=W;x+=20)c.lineTo(x,y+Math.sin(x*.03+i)*6);c.stroke();}
+ // jackpot glow behind the map
+ const r=c.createRadialGradient(W/2,1010,60,W/2,1010,620);r.addColorStop(0,'rgba(255,214,80,.55)');r.addColorStop(.5,'rgba(255,190,40,.18)');r.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=r;c.fillRect(0,400,W,1300);
+ for(let i=0;i<22;i++){const a=i*Math.PI*2/22;c.save();c.translate(W/2,1010);c.rotate(a);c.fillStyle='rgba(255,220,120,.07)';c.beginPath();c.moveTo(0,0);c.lineTo(900,-60);c.lineTo(900,60);c.closePath();c.fill();c.restore();}
+ // lower-48 USA + neighbours
+ const keep=f=>({type:'Feature',geometry:{type:'MultiPolygon',coordinates:(f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates).filter(p=>{const xs=p[0].map(q=>q[0]),ys=p[0].map(q=>q[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;return cx>-128&&cy<50&&cy>23;})}});
+ const usa=keep(G.w50.find(f=>f.properties.a==='USA'));
+ const proj=d3.geoConicEqualArea().parallels([29.5,45.5]).rotate([96,0]).fitExtent([[90,640],[990,1300]],usa),path=d3.geoPath(proj,c);
+ const N=a=>({type:'FeatureCollection',features:G.w50.filter(f=>f.properties.a===a)});
+ for(const a of ['CAN','MEX']){c.save();c.fillStyle='#3d4c5e';c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();path(N(a));c.fill();c.stroke();c.restore();}
+ // flag-filled USA
+ c.save();c.shadowColor='rgba(0,0,0,.8)';c.shadowBlur=40;c.shadowOffsetY=16;c.fillStyle='#b22234';c.beginPath();path(usa);c.fill();c.restore();
+ c.save();c.beginPath();path(usa);c.clip();const [[x0,y0],[x1,y1]]=path.bounds(usa),hh=y1-y0,sh=hh/13;
+ for(let i=0;i<13;i++){c.fillStyle=i%2?'#ffffff':'#c8102e';c.fillRect(x0,y0+i*sh,x1-x0,sh+1);}c.fillStyle='#0a3161';c.fillRect(x0,y0,(x1-x0)*.42,sh*7);
+ c.fillStyle='#fff';for(let rr=0;rr<9;rr++)for(let k=0;k<(rr%2?5:6);k++){const sx=x0+(x1-x0)*.42*(k+(rr%2?1:.5))/6.1,sy=y0+sh*7*(rr+.7)/9.6;c.beginPath();for(let q=0;q<10;q++){const an=-Math.PI/2+q*Math.PI/5,ra=q%2?4:10;c.lineTo(sx+Math.cos(an)*ra,sy+Math.sin(an)*ra);}c.closePath();c.fill();}
+ const sg=c.createLinearGradient(0,y0,0,y1);sg.addColorStop(0,'rgba(255,255,255,.18)');sg.addColorStop(1,'rgba(0,0,0,.25)');c.fillStyle=sg;c.fillRect(x0,y0,x1-x0,hh);c.restore();
+ c.save();c.strokeStyle='#ffd23f';c.lineWidth=8;c.shadowColor='#ffd23f';c.shadowBlur=30;c.beginPath();path(usa);c.stroke();c.restore();
+ // sparkles
+ c.fillStyle='#fff6c8';[[180,600],[900,620],[960,1240],[140,1240],[540,560],[820,1330]].forEach(([x,y],i)=>{const s=14+(i%3)*6;c.beginPath();c.moveTo(x,y-s*2);c.lineTo(x+s*.4,y-s*.4);c.lineTo(x+s*2,y);c.lineTo(x+s*.4,y+s*.4);c.lineTo(x,y+s*2);c.lineTo(x-s*.4,y+s*.4);c.lineTo(x-s*2,y);c.lineTo(x-s*.4,y-s*.4);c.closePath();c.fill();});
+ window.ready=true;})();
+</script></body></html>
