@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Shorts thumbnail s06 "CHINA'S NAVY VS AMERICA'S": many small red ships vs fewer, heavier US ships. 1080x1920. -->
+<style>@font-face{font-family:Anton;src:url(/engine/ep2/assets/anton.woff2)}@font-face{font-family:Archivo;src:url(/engine/ep2/assets/archivo.woff2)}
+*{margin:0;box-sizing:border-box}body{background:#000}
+#t{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.h{position:absolute;left:0;right:0;text-align:center;font:150px/1 Anton;letter-spacing:2px;-webkit-text-stroke:16px #000;paint-order:stroke fill;filter:drop-shadow(0 12px 0 #000)}
+.st{position:absolute;background:#ffe03a;border:7px solid #000;border-radius:16px;padding:6px 26px 10px;font:96px/1 Anton;color:#000;box-shadow:0 10px 0 #000a;white-space:nowrap}
+.st small{display:block;font:30px Archivo;letter-spacing:2px;margin-top:6px}
+</style></head><body><div id="t"><canvas id="c" width="1080" height="1920"></canvas>
+<div class="h" style="top:150px;color:#fff">CHINA'S NAVY</div><div class="h" style="top:310px;color:#ffd23f">VS AMERICA'S</div>
+<div class="st" style="left:70px;top:650px;transform:rotate(-4deg)">370+ SHIPS<small>LARGEST NAVY BY NUMBER</small></div>
+<div class="st" style="right:60px;top:1170px;transform:rotate(3deg);text-align:right">2× HEAVIER<small>US FLEET TONNAGE</small></div>
+</div><script>
+const c=document.getElementById('c').getContext('2d'),W=1080,H=1920;
+function star(x,y,r,rot){c.beginPath();for(let i=0;i<10;i++){const a=(rot||0)-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}c.closePath();c.fill();}
+const CHN=(g,w,h)=>{g.fillStyle='#ee1c25';g.fillRect(0,0,w,h);g.fillStyle='#ffde00';const s=(x,y,r,o)=>{g.beginPath();for(let i=0;i<10;i++){const a=o-Math.PI/2+i*Math.PI/5,rr=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fill();};
+ s(w*.167,h*.25,h*.15,0);[[.333,.1],[.4,.2],[.4,.35],[.333,.45]].forEach(([u,v],i)=>s(w*u,h*v,h*.05,.4+i*.3));};
+const USA=(g,w,h)=>{for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#b22234';g.fillRect(0,i*h/13,w,h/13+1);}g.fillStyle='#3c3b6e';g.fillRect(0,0,w*.4,h*7/13);g.fillStyle='#fff';
+ for(let r=0;r<9;r++)for(let k=0;k<(r%2?5:6);k++){g.beginPath();g.arc(w*.4*(k+(r%2?1:.5))/6.1,h*7/13*(r+.7)/9.6,2.6,0,7);g.fill();}};
+function flag(px,py,w,h,draw,ph){const fc=document.createElement('canvas');fc.width=w;fc.height=h;draw(fc.getContext('2d'),w,h);
+ c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=16;c.strokeStyle='#eee';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(px,py-8);c.lineTo(px,py+h+150);c.stroke();c.restore();
+ const wv=u=>Math.sin(u*Math.PI*2.1+ph)*16*Math.min(1,u*2.5);
+ for(let i=0;i<w;i+=2){const u=i/w,s=Math.cos(u*Math.PI*2.1+ph)*Math.min(1,u*2.5);c.drawImage(fc,i,0,2,h,px+i,py+wv(u),2.6,h);c.fillStyle=s>0?`rgba(255,255,255,${s*.16})`:`rgba(0,0,0,${-s*.3})`;c.fillRect(px+i,py+wv(u),2.6,h);}}
+function warship(x,y,s,col,dark,dir){c.save();c.translate(x,y);c.scale(s*(dir||1),s);c.fillStyle=col;c.strokeStyle=dark;c.lineWidth=4/s;
+ c.beginPath();c.moveTo(-110,0);c.lineTo(120,0);c.lineTo(98,26);c.lineTo(-96,26);c.closePath();c.fill();c.stroke();
+ c.fillRect(-50,-22,70,22);c.fillRect(-30,-44,36,22);c.fillRect(-14,-70,6,26);c.fillRect(40,-12,34,12);c.fillRect(70,-8,40,5);c.fillRect(-90,-10,26,10);c.restore();}
+function carrier(x,y,s,col,dark){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;c.strokeStyle=dark;c.lineWidth=4/s;
+ c.beginPath();c.moveTo(-190,0);c.lineTo(200,0);c.lineTo(170,30);c.lineTo(-170,30);c.closePath();c.fill();c.stroke();c.fillRect(-200,-10,410,12);
+ c.fillRect(60,-50,40,40);c.fillRect(70,-80,8,30);c.fillStyle=dark;for(let i=0;i<5;i++){c.beginPath();c.moveTo(-160+i*48,-12);c.lineTo(-140+i*48,-26);c.lineTo(-120+i*48,-12);c.fill();}c.restore();}
+function sea(y0,y1,c0,c1,tint){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);c.fillStyle=g;c.fillRect(0,y0,W,y1-y0);
+ c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=3;for(let i=0;i<14;i++){const y=y0+30+i*(y1-y0)/14;c.beginPath();for(let x=0;x<=W;x+=20)c.lineTo(x,y+Math.sin(x*.03+i)*6);c.stroke();}
+ const r=c.createRadialGradient(W/2,(y0+y1)/2,50,W/2,(y0+y1)/2,700);r.addColorStop(0,tint);r.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=r;c.fillRect(0,y0,W,y1-y0);}
+(async()=>{await document.fonts.load('120px Anton');
+// background: dark top, China sea (red tint), US sea (blue tint)
+let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05070f');g.addColorStop(1,'#02040a');c.fillStyle=g;c.fillRect(0,0,W,H);
+sea(540,1090,'#3a0c12','#1a0a14','rgba(255,40,40,.25)');sea(1090,1680,'#0a1f45','#06142c','rgba(60,140,255,.28)');
+c.fillStyle='#02040a';c.fillRect(0,1680,W,240);
+// China: many small ships in formation
+for(let r=0;r<4;r++)for(let k=0;k<6;k++)warship(330+k*112+(r%2)*50,800+r*70,.4,'#ff4a4a','#3a0000',1);
+flag(70,850-40,210,140,CHN,.4);
+// US: fewer, much bigger ships
+carrier(560,1400,1.25,'#c9d6e8','#1b2a44');warship(330,1540,.9,'#c9d6e8','#1b2a44',1);warship(820,1560,.9,'#c9d6e8','#1b2a44',1);
+flag(70,1330-40,210,140,USA,1.4);
+// VS badge on the seam
+c.save();c.translate(W/2,1090);c.rotate(-.08);c.fillStyle='#000';c.beginPath();c.arc(0,0,118,0,7);c.fill();c.fillStyle='#ffd23f';c.beginPath();c.arc(0,0,104,0,7);c.fill();
+c.fillStyle='#000';c.font='120px Anton';c.textAlign='center';c.textBaseline='middle';c.fillText('VS',0,6);c.restore();
+// seam line
+c.save();c.strokeStyle='#ffd23f';c.lineWidth=10;c.beginPath();c.moveTo(0,1090);c.lineTo(W/2-120,1090);c.moveTo(W/2+120,1090);c.lineTo(W,1090);c.stroke();c.restore();
+window.ready=true;})();
+</script></body></html>
