@@ -9,27 +9,39 @@ Kit: `tools/compilation/` · worked example: `clients/obama-sample/` (30 s sampl
 Client work is not Atlas Unbelievable content: no channel branding, but keep the owner's quality bar (1440p, 24 Mbps, −14 LUFS, TP ≤ −1).
 Don't upload or publish anything; deliver files (chat for short samples, Drive via `tools/drive_upload.sh` for long ones).
 
+**Owner decision (Nov 2026): client footage comes from YouTube downloads (yt-dlp), and client jobs run in LOCAL Claude Code sessions
+on the owner's computer.** Cloud sessions can't download from YouTube (bot wall on datacenter IPs); if this session is a cloud one,
+say so and suggest the owner reopen the job locally. Wikimedia Commons (step 2b) is the fallback that also works in the cloud.
+
+## Local setup (once per computer)
+ffmpeg, Node 22+, Python 3.11 + uv, git. macOS/Linux: `bash setup/setup.sh` (Windows: run it inside WSL). Then check
+`.venv/bin/yt-dlp --version` and `node -e "require('playwright')"`; setup installs Chromium for Playwright if missing.
+
 ## 0. Footage rules (say this to the owner when it comes up)
 - There is no "under 5 seconds = fair use" rule, and Content ID matches short clips. Keeping clips ≤ 5 s is the client's style rule; the
   builder enforces it (`max_clip` in project.json).
-- Safe sources: **public-domain US-government video** (White House, NASA, military, Congress' own feeds), Wikimedia Commons PD/CC0/CC BY(-SA).
-  Talk shows, news networks and C-SPAN are copyrighted: use them only if the client supplies them and takes responsibility.
+- Prefer the **official/public-domain uploads** on YouTube when they exist (e.g. "The Obama White House" channel, NASA, US military):
+  US-government works are public domain, so Content ID risk is lowest. Talk shows, news networks and C-SPAN are copyrighted:
+  fine to use when the client's brief asks for them, but tell the owner once that those clips can draw Content ID claims.
 - No AI-generated footage of real people and no cloned voices of real people. A placeholder narrator (Kokoro) is fine until the client's VO arrives.
 - Log every source in `PROJECT/credits.md` (fetch_commons.py writes it) and give the credit line to the owner.
 
 ## 1. Study the reference video
-- `.venv/bin/python -I tools/compilation/ref_frames.py URL clients/NAME/ref` → storyboard grids (one frame per ~10 s over the whole video).
-  Read them and list: caption style, overlays, grades, layouts, pacing. That is how the effect vocabulary below was built.
-- YouTube blocks video downloads and playback from cloud sessions ("Sign in to confirm you're not a bot"), even with
-  yt-dlp + the bgutil PO-token plugin and in headless Chromium. Don't loop on it; storyboards and metadata still work.
-  For motion detail ask the owner to upload the reference (Drive/chat), then pull frames with ffmpeg.
+- Local: `.venv/bin/python -I tools/compilation/ref_study.py URL clients/NAME/ref --every 4` → downloads it, 4x4 contact sheets with
+  timestamps, `cuts.txt` (shot lengths/pacing) and its transcript. Then zoom into effects: `--dense 61.5-64.5` (a frame every 0.1 s)
+  to see pop speed, shakes, flashes, B&W timing. Write the style list (captions, overlays, grades, transitions, SFX moments) before editing.
+- Cloud fallback: `tools/compilation/ref_frames.py URL OUT` (YouTube storyboards, one frame per ~10 s, no motion).
 - NexLev's watch/frames tools need a paid plan; TubeAlfred may be out of credits.
 
 ## 2. Set up the project
 `clients/NAME/project.json` (copy the sample): `sources`, `commons`, `music`, `fix`, `items`. Footage goes in `clients/NAME/src/` (gitignored).
-- Find PD footage: `python3 -I tools/compilation/find_commons.py "obama correspondents dinner"` (title, length, licence).
-- Download + transcribe: put `"commons": {"v1": "File:....webm"}` in project.json, then
-  `.venv/bin/python -I tools/compilation/fetch_commons.py clients/NAME` (720p transcode first; Commons rate-limits originals with 429/Retry-After 600 on cloud IPs).
+- **2a YouTube (default, local):** find videos with `.venv/bin/yt-dlp --flat-playlist --print "%(id)s | %(channel)s | %(duration)s | %(title)s" "ytsearch10:QUERY"`
+  (or a channel: `"https://www.youtube.com/@ObamaWhiteHouse/search?query=turkey"`). Put `"youtube": {"v1": "URL", ...}` in project.json, then
+  `.venv/bin/python -I tools/compilation/fetch_yt.py clients/NAME` → `src/vN.mp4` (≤ 1080p), `src/vN.words.json`, `sources` filled in, `credits.md`.
+  Long streams: `--section v3=600-1500` downloads only that part (item times are then relative to it).
+- **2b Wikimedia Commons (fallback, also in cloud):** `python3 -I tools/compilation/find_commons.py "obama correspondents dinner"`; put
+  `"commons": {"v1": "File:....webm"}` in project.json, then `.venv/bin/python -I tools/compilation/fetch_commons.py clients/NAME`
+  (720p transcode first; Commons rate-limits cloud IPs with 429 / Retry-After 600).
 - Client-supplied files: copy to `src/`, then `ffmpeg -i src/v4.mp4 -ac 1 -ar 16000 /tmp/x.wav && .venv/bin/python -I tools/transcribe.py /tmp/x.wav src/v4.words.json`.
 
 ## 3. Narration

@@ -19,6 +19,8 @@ VIRTUAL_ENV=.venv uv pip install -q kokoro soundfile fonttools brotli \
 # warm the model caches (Whisper small.en, Kokoro + the default narrator voice) so the first job doesn't wait
 .venv/bin/python -I -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8')" >/dev/null 2>&1 || echo "Whisper model not cached (huggingface.co blocked?)"
 .venv/bin/python -I -c "from kokoro import KPipeline; p=KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M'); [0 for _ in p('Ready.', voice='am_michael')]" >/dev/null 2>&1 || echo "Kokoro not cached"
+# Playwright + Chromium for frame capture (cloud images ship them; local machines need them once)
+node -e "require('playwright')" 2>/dev/null || { npm i -D playwright --no-audit --no-fund && npx playwright install chromium; }
 # 3) Quality checker (motionmaxxing look.py) and optional skills
 mkdir -p ext && cd ext
 [ -d motionmaxxing ] || git clone -q --depth 1 https://github.com/Tejashmakwana/motionmaxxing.git

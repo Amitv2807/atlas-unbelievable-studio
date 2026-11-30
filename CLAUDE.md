@@ -34,3 +34,5 @@ huggingface.co + us.aws.cdn.hf.co + cdn-lfs.hf.co (Whisper/Kokoro models), raw.g
 - `client-compilation`: the owner's client work: "funny moments" compilations from real footage (clips ≤ 5 s, client script/VO,
   reference-style effects) with `tools/compilation/`, one folder per client in `clients/`. Example: `clients/obama-sample/`.
   Client videos carry no Atlas branding; the quality bar (1440p, 24 Mbps, −14 LUFS) and rule 8 (no publishing without go-ahead) still apply.
+  Owner decision (Nov 2026): rule 2's YouTube ban is for the Atlas channel only. Client footage is downloaded from YouTube with
+  `tools/compilation/fetch_yt.py`, in local sessions on the owner's computer (cloud IPs are blocked by YouTube).
