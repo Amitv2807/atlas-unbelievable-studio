@@ -4,6 +4,8 @@ Channel: **Atlas Unbelievable** (@AtlasUnbelievable), geography facts that sound
 Formats: long episodes (~10 min, landscape) and Shorts (36–50 s, vertical) cut from them. Layouts use 1920×1080 / 1080×1920 units;
 both are rendered at 1440p (2560×1440 / 1440×2560).
 
+**New chat? Read `docs/STATUS.md` first** (what's finished, what's waiting, open decisions); update it when a job finishes.
+
 ## Non-negotiables
 1. **Facts must be checked.** Every number in a script gets a row in a fact-check table. No guessing.
 2. **Only reusable media.** NASA (public domain), Natural Earth, Wikimedia Commons PD/CC0/CC BY/CC BY-SA, our own Earshot sounds.
